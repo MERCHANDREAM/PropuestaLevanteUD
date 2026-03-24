@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Un paseo por la Historia del Levante UD | Merchandream</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome CDN (iconos RRSS / UI) -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const menuBtn = document.getElementById("menu-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+      const closeMenuBtn = document.getElementById("close-menu-btn");
+      const mobileLinks = document.querySelectorAll(".mobile-nav-link");
+
+      function openMenu() {
+        mobileMenu.classList.remove("hidden");
+      }
+
+      function closeMenu() {
+        mobileMenu.classList.add("hidden");
+      }
+
+      menuBtn.addEventListener("click", openMenu);
+      closeMenuBtn.addEventListener("click", closeMenu);
+      mobileLinks.forEach((link) =>
+        link.addEventListener("click", () => {
+          closeMenu();
+        })
+      );
+    });
+  </script>
+</head>
+<body class="bg-slate-950 text-slate-50 font-sans antialiased">
+  <!-- Overlay menú móvil -->
+  <div
+    id="mobile-menu"
+    class="fixed inset-0 z-40 hidden bg-slate-950/95 backdrop-blur flex flex-col"
+  >
+    <div class="flex items-center justify-between px-6 py-4 border-b border-slate-800">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 bg-slate-900 border border-slate-700 rounded-full flex items-center justify-center">
+          <span class="text-[10px] font-bold tracking-tight">LOGO</span>
+        </div>
+        <span class="text-xs font-semibold tracking-[0.18em] uppercase text-slate-300">
+          Merchandream x Levante UD
+        </span>
+      </div>
+      <button
+        id="close-menu-btn"
+        class="text-slate-200 hover:text-white transition-colors"
+        aria-label="Cerrar menú"
+      >
+        <i class="fa-solid fa-xmark text-2xl"></i>
+      </button>
+    </div>
+
+    <nav class="flex-1 flex flex-col items-center justify-center gap-8 text-center">
+      <a href="#hero" class="mobile-nav-link text-xl font-semibold tracking-wide hover:text-sky-400 transition-colors">
+        Inicio
+      </a>
+      <a href="#estadisticas" class="mobile-nav-link text-xl font-semibold tracking-wide hover:text-sky-400 transition-colors">
+        Estadísticas
+      </a>
+      <a href="#propuesta" class="mobile-nav-link text-xl font-semibold tracking-wide hover:text-sky-400 transition-colors">
+        La Propuesta
+      </a>
+      <a href="#puertas" class="mobile-nav-link text-xl font-semibold tracking-wide hover:text-sky-400 transition-colors">
+        Puertas de la Historia
+      </a>
+      <a href="#patrocinio" class="mobile-nav-link text-xl font-semibold tracking-wide hover:text-sky-400 transition-colors">
+        Patrocinio
+      </a>
+      <a href="#contacto" class="mobile-nav-link text-xl font-semibold tracking-wide hover:text-sky-400 transition-colors">
+        Contacto
+      </a>
+    </nav>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-slate-950/90 backdrop-blur border-b border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Logo -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-slate-900 border border-slate-700 rounded-full flex items-center justify-center">
+            <span class="text-[10px] font-bold tracking-tight">LOGO</span>
+          </div>
+          <div class="flex flex-col leading-tight">
+            <span class="text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-400">
+              Merchandream x Levante UD
+            </span>
+            <span class="text-sm font-semibold text-slate-100">
+              Un paseo por la Historia del Levante UD
+            </span>
+          </div>
+        </div>
+
+        <!-- Nav desktop -->
+        <nav class="hidden md:flex items-center gap-8 text-xs font-medium uppercase tracking-[0.18em]">
+          <a href="#estadisticas" class="text-slate-200 hover:text-sky-400 transition-colors">
+            Estadísticas
+          </a>
+          <a href="#propuesta" class="text-slate-200 hover:text-sky-400 transition-colors">
+            La Propuesta
+          </a>
+          <a href="#puertas" class="text-slate-200 hover:text-sky-400 transition-colors">
+            Puertas
+          </a>
+          <a href="#patrocinio" class="text-slate-200 hover:text-sky-400 transition-colors">
+            Patrocinio
+          </a>
+          <a
+            href="#contacto"
+            class="inline-flex items-center rounded-full border border-sky-500/70 bg-sky-500/10 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-sky-100 hover:bg-sky-500 hover:text-slate-950 transition-colors"
+          >
+            Contacto
+          </a>
+        </nav>
+
+        <!-- Botón menú móvil -->
+        <button
+          id="menu-btn"
+          class="md:hidden text-slate-200 hover:text-white transition-colors"
+          aria-label="Abrir menú"
+        >
+          <i class="fa-solid fa-bars text-2xl"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section
+      id="hero"
+      class="relative overflow-hidden bg-gradient-to-br from-[#001b3a] via-slate-950 to-[#6b1026]"
+    >
+      <!-- Capa decorativa -->
+      <div class="pointer-events-none absolute inset-0 opacity-40">
+        <div class="absolute -top-32 -right-32 w-80 h-80 rounded-full bg-sky-500/20 blur-3xl"></div>
+        <div class="absolute -bottom-40 -left-40 w-96 h-96 rounded-full bg-fuchsia-500/20 blur-3xl"></div>
+      </div>
+
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+        <div class="grid lg:grid-cols-[1.2fr,1fr] gap-12 items-center">
+          <!-- Texto -->
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.3em] text-sky-300 mb-4">
+              Merchandream · Levante UD
+            </p>
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-50 mb-5">
+              Un paseo por la Historia del Levante UD
+            </h1>
+            <p class="text-sm sm:text-base text-slate-200 max-w-xl mb-6">
+              Transformamos el entorno del Ciutat de València en un recorrido vivo por las grandes figuras del club:
+              44 figuras a tamaño real, una puerta, una historia, un impacto de marca único.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-5 mb-8">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-full border border-slate-700 bg-slate-950/60 flex items-center justify-center">
+                  <i class="fa-solid fa-users text-sky-400"></i>
+                </div>
+                <div class="text-xs">
+                  <p class="font-semibold text-slate-50 text-sm">22.000 abonados</p>
+                  <p class="text-slate-400 text-[11px]">Asistencia media ~20.000</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-full border border-slate-700 bg-slate-950/60 flex items-center justify-center">
+                  <i class="fa-solid fa-city text-sky-400"></i>
+                </div>
+                <div class="text-xs">
+                  <p class="font-semibold text-slate-50 text-sm">1M habitantes</p>
+                  <p class="text-slate-400 text-[11px]">Área metropolitana</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-3">
+              <a
+                href="#patrocinio"
+                class="inline-flex items-center justify-center rounded-full bg-sky-500 px-6 py-3 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-slate-950 hover:bg-sky-400 transition-colors"
+              >
+                Ver propuesta de patrocinio
+              </a>
+              <a
+                href="#contacto"
+                class="inline-flex items-center justify-center rounded-full border border-slate-500 px-6 py-3 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-slate-100 hover:border-sky-400 hover:text-sky-300 transition-colors"
+              >
+                Hablar con Merchandream
+              </a>
+            </div>
+          </div>
+
+          <!-- Tarjeta hero / ilustración -->
+          <div class="relative">
+            <div class="relative rounded-3xl bg-slate-950/70 border border-slate-700">
+              <div class="absolute inset-0 rounded-3xl border border-sky-500/40 translate-x-1 translate-y-1 pointer-events-none"></div>
+              <div class="relative p-6 sm:p-7">
+                <div class="flex items-center justify-between mb-5">
+                  <div>
+                    <p class="text-[11px] uppercase tracking-[0.22em] text-slate-400 mb-1">
+                      Estadio Ciutat de València
+                    </p>
+                    <p class="text-sm font-semibold text-slate-50">
+                      26.354 espectadores · 44 puertas de acceso
+                    </p>
+                  </div>
+                  <div class="w-11 h-11 rounded-full bg-sky-500/10 border border-sky-500/60 flex items-center justify-center">
+                    <i class="fa-solid fa-door-open text-sky-300"></i>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 text-xs">
+                  <div class="space-y-1">
+                    <p class="text-[10px] uppercase tracking-[0.2em] text-slate-400">
+                      Museo
+                    </p>
+                    <p class="font-semibold text-slate-50 text-sm">1 Museo</p>
+                  </div>
+                  <div class="space-y-1">
+                    <p class="text-[10px] uppercase tracking-[0.2em] text-slate-400">
+                      Tienda
+                    </p>
+                    <p class="font-semibold text-slate-50 text-sm">1 Tienda</p>
+                  </div>
+                  <div class="space-y-1">
+                    <p class="text-[10px] uppercase tracking-[0.2em] text-slate-400">
+                      Figuras
+                    </p>
+                    <p class="font-semibold text-slate-50 text-sm">44 figuras a tamaño real</p>
+                  </div>
+                  <div class="space-y-1">
+                    <p class="text-[10px] uppercase tracking-[0.2em] text-slate-400">
+                      Materiales
+                    </p>
+                    <p class="font-semibold text-slate-50 text-sm">Fibra de vidrio / Poliresina</p>
+                  </div>
+                </div>
+
+                <div class="mt-5 rounded-2xl bg-slate-950/80 border border-slate-800 p-4 text-[11px] text-slate-300">
+                  <p class="font-semibold text-slate-100 mb-1">
+                    Un estadio que se convierte en museo al aire libre.
+                  </p>
+                  <p>
+                    Cada puerta del Ciutat de València se transforma en un punto de encuentro con la historia del
+                    Levante UD, integrando experiencia de aficionado, patrimonio del club y visibilidad de marca.
+                  </p>
+                </div>
+
+                <div class="mt-5">
+                  <img
+                    src=""
+                    alt="Vista del Estadio Ciutat de València"
+                    class="w-full h-32 sm:h-40 object-cover rounded-2xl border border-slate-800"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Estadísticas -->
+    <section id="estadisticas" class="bg-slate-950 border-t border-b border-slate-800">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.3em] text-sky-300 mb-3">
+              Alcance del Levante UD
+            </p>
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-50">
+              Un club con comunidad sólida en estadio y redes sociales
+            </h2>
+            <p class="mt-3 text-sm text-slate-300 max-w-xl">
+              El proyecto se apoya en una base de 22.000 abonados, una asistencia media cercana a los 20.000
+              espectadores y un área metropolitana de 1 millón de habitantes, amplificada por una comunidad digital
+              masiva.
+            </p>
+          </div>
+          <div class="text-xs text-slate-400 max-w-sm">
+            <p>
+              La instalación de las figuras en las 44 puertas del estadio se convierte en un contenido altamente
+              compartible, perfecto para activar campañas en X, Youtube, Facebook, Instagram y TikTok.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid gap-6 md:grid-cols-3">
+          <!-- Estadio -->
+          <div class="relative bg-slate-950/70 border border-slate-800 rounded-3xl">
+            <div class="absolute inset-0 rounded-3xl border border-slate-600/70 translate-x-1 translate-y-1 pointer-events-none"></div>
+            <div class="relative p-6 flex flex-col gap-4">
+              <div class="flex items-center justify-between">
+                <h3 class="text-xs font-semibold text-slate-100 uppercase tracking-[0.2em]">
+                  Estadio y afición
+                </h3>
+                <span class="inline-flex items-center rounded-full bg-sky-500/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-sky-300">
+                  Matchday
+                </span>
+              </div>
+              <div class="space-y-3 text-sm">
+                <p class="flex items-baseline justify-between">
+                  <span class="text-slate-300">Abonados</span>
+                  <span class="font-semibold text-slate-50">22.000</span>
+                </p>
+                <p class="flex items-baseline justify-between">
+                  <span class="text-slate-300">Asistencia media</span>
+                  <span class="font-semibold text-slate-50">~20.000</span>
+                </p>
+                <p class="flex items-baseline justify-between">
+                  <span class="text-slate-300">Capacidad Ciutat de València</span>
+                  <span class="font-semibold text-slate-50">26.354 espectadores</span>
+                </p>
+                <p class="flex items-baseline justify-between">
+                  <span class="text-slate-300">Puertas de acceso</span>
+                  <span class="font-semibold text-slate-50">44 puertas</span>
+                </p>
+                <p class="flex items-baseline justify-between">
+                  <span class="text-slate-300">Área metropolitana</span>
+                  <span class="font-semibold text-slate-50">1M habitantes</span>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- RRSS -->
+          <div class="relative bg-slate-950/70 border border-slate-800 rounded-3xl">
+            <div class="absolute inset-0 rounded-3xl border border-slate-600/70 translate-x-1 translate-y-1 pointer-events-none"></div>
+            <div class="relative p-6 flex flex-col gap-4">
+              <div class="flex items-center justify-between">
+                <h3 class="text-xs font-semibold text-slate-100 uppercase tracking-[0.2em]">
+                  Comunidad digital
+                </h3>
+                <span class="inline-flex items-center rounded-full bg-fuchsia-500/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-fuchsia-300">
+                  Social
+                </span>
+              </div>
+              <div class="space-y-3 text-sm">
+                <p class="flex items-center justify-between gap-3">
+                  <span class="flex items-center gap-2 text-slate-300">
+                    <i class="fa-brands fa-x-twitter text-sky-400"></i>
+                    X
+                  </span>
+                  <span class="font-semibold text-slate-50">416.300</span>
+                </p>
+                <p class="flex items-center justify-between gap-3">
+                  <span class="flex items-center gap-2 text-slate-300">
+                    <i class="fa-brands fa-youtube text-red-500"></i>
+                    Youtube
+                  </span>
+                  <span class="font-semibold text-slate-50">150.000</span>
+                </p>
+                <p class="flex items-center justify-between gap-3">
+                  <span class="flex items-center gap-2 text-slate-300">
+                    <i class="fa-brands fa-facebook text-blue-500"></i>
+                    Facebook
+                  </span>
+                  <span class="font-semibold text-slate-50">519.000</span>
+                </p>
+                <p class="flex items-center justify-between gap-3">
+                  <span class="flex items-center gap-2 text-slate-300">
+                    <i class="fa-brands fa-instagram text-pink-500"></i>
+                    Instagram
+                  </span>
+                  <span class="font-semibold text-slate-50">320.000</span>
+                </p>
+                <p class="flex items-center justify-between gap-3">
+                  <span class="flex items-center gap-2 text-slate-300">
+                    <i class="fa-brands fa-tiktok text-slate-50"></i>
+                    TikTok
+                  </span>
+                  <span class="font-semibold text-slate-50">389.300</span>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Negocio -->
+          <div class="relative bg-slate-950/70 border border-slate-800 rounded-3xl">
+            <div class="absolute inset-0 rounded-3xl border border-slate-600/70 translate-x-1 translate-y-1 pointer-events-none"></div>
+            <div class="relative p-6 flex flex-col gap-4">
+              <div class="flex items-center justify-between">
+                <h3 class="text-xs font-semibold text-slate-100 uppercase tracking-[0.2em]">
+                  Impacto de negocio
+                </h3>
+                <span class="inline-flex items-center rounded-full bg-emerald-500/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-emerald-300">
+                  Club
+                </span>
+              </div>
+              <div class="space-y-3 text-sm">
+                <p class="flex items-baseline justify-between">
+                  <span class="text-slate-300">Beneficio club por muñeco</span>
+                  <span class="font-semibold text-slate-50">2.000€</span>
+                </p>
+                <p class="flex items-baseline justify-between">
+                  <span class="text-slate-300">Réplicas gratis para el club</span>
+                  <span class="font-semibold text-slate-50">4.400 réplicas</span>
+                </p>
+                <p class="flex items-baseline justify-between">
+                  <span class="text-slate-300">Total ingreso estimado</span>
+                  <span class="font-semibold text-emerald-400">219.780€</span>
+                </p>
+                <div class="mt-3 rounded-2xl bg-slate-950/80 border border-slate-800 p-3 text-xs text-slate-300">
+                  <p>
+                    El proyecto “Un paseo por la Historia del Levante UD” genera ingresos directos para el club y
+                    multiplica los puntos de contacto con la afición y los patrocinadores.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- La Propuesta -->
+    <section id="propuesta" class="bg-gradient-to-b from-slate-950 to-slate-900">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
+        <div class="grid lg:grid-cols-2 gap-12 items-start">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.3em] text-sky-300 mb-3">
+              La Propuesta
+            </p>
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-50 mb-4">
+              44 figuras a tamaño real en las puertas del Ciutat de València
+            </h2>
+            <p class="text-sm text-slate-300 mb-4">
+              La propuesta consiste en la instalación de 44 figuras a tamaño real en las puertas del estadio Ciutat de
+              València. Cada figura representa a una personalidad clave en la historia del Levante UD y se ubica en una
+              de las 44 puertas de acceso del estadio.
+            </p>
+            <p class="text-sm text-slate-300 mb-4">
+              Las figuras se fabrican en fibra de vidrio o poliresina, materiales resistentes y adecuados para su
+              exposición en el entorno del estadio, garantizando durabilidad y presencia visual.
+            </p>
+            <p class="text-sm text-slate-300 mb-4">
+              Cada figura incluye una peana para el patrocinador y un código QR integrado, que permite conectar la
+              experiencia física con contenido digital, historias, estadísticas y activaciones específicas.
+            </p>
+
+            <div class="mt-6 grid sm:grid-cols-2 gap-4 text-sm">
+              <div class="relative bg-slate-950/70 border border-slate-800 rounded-2xl">
+                <div class="absolute inset-0 rounded-2xl border border-slate-600/70 translate-x-1 translate-y-1 pointer-events-none"></div>
+                <div class="relative p-4">
+                  <p class="text-[10px] uppercase tracking-[0.2em] text-slate-400 mb-1">
+                    Número de figuras
+                  </p>
+                  <p class="text-lg font-semibold text-slate-50">44 figuras</p>
+                  <p class="text-[11px] text-slate-400 mt-2">
+                    Distribuidas en las 44 puertas del estadio Ciutat de València.
+                  </p>
+                </div>
+              </div>
+              <div class="relative bg-slate-950/70 border border-slate-800 rounded-2xl">
+                <div class="absolute inset-0 rounded-2xl border border-slate-600/70 translate-x-1 translate-y-1 pointer-events-none"></div>
+                <div class="relative p-4">
+                  <p class="text-[10px] uppercase tracking-[0.2em] text-slate-400 mb-1">
+                    Materiales
+                  </p>
+                  <p class="text-lg font-semibold text-slate-50">
+                    Fibra de vidrio / Poliresina
+                  </p>
+                  <p class="text-[11px] text-slate-400 mt-2">
+                    Pensadas para ofrecer realismo, resistencia y una presencia icónica.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-6">
+            <div class="relative bg-slate-950/70 border border-slate-800 rounded-3xl">
+              <div class="absolute inset-0 rounded-3xl border border-slate-600/70 translate-x-1 translate-y-1 pointer-events-none"></div>
+              <div class="relative p-6">
+                <h3 class="text-xs font-semibold text-slate-100 uppercase tracking-[0.2em] mb-4">
+                  Experiencia para el aficionado
+                </h3>
+                <p class="text-sm text-slate-300 mb-3">
+                  “Un paseo por la Historia del Levante UD” convierte el acceso al estadio en un recorrido temático.
+                  Cada puerta se asocia a una figura histórica, generando un punto de encuentro, fotografía y recuerdo
+                  para abonados, familias y visitantes.
+                </p>
+                <p class="text-sm text-slate-300">
+                  El QR en cada peana permite ampliar la experiencia con contenido digital, reforzando el vínculo entre
+                  el club, su historia y las marcas que se asocian al proyecto.
+                </p>
+              </div>
+            </div>
+
+            <div class="relative bg-slate-950/70 border border-slate-800 rounded-3xl">
+              <div class="absolute inset-0 rounded-3xl border border-slate-600/70 translate-x-1 translate-y-1 pointer-events-none"></div>
+              <div class="relative p-6">
+                <h3 class="text-xs font-semibold text-slate-100 uppercase tracking-[0.2em] mb-4">
+                  Visibilidad para patrocinadores
+                </h3>
+                <p class="text-sm text-slate-300 mb-3">
+                  Cada figura incluye una peana con espacio para el logo del patrocinador, asegurando una presencia
+                  constante en los días de partido y en las visitas al estadio, al museo y a la tienda.
+                </p>
+                <p class="text-sm text-slate-300">
+                  La combinación de presencia física, contenido digital vía QR y el potencial de difusión en redes
+                  sociales convierte cada figura en un soporte de comunicación de alto impacto.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Puertas de la Historia -->
+    <section id="puertas" class="bg-slate-950 border-t border-b border-slate-800">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-18">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
+          <div>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.3em] text-sky-300 mb-3">
+              Puertas de la Historia
+            </p>
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-50">
+              2 mascotas, 4 presidentes, 4 entrenadores y 34 jugadores
+            </h2>
+            <p class="mt-3 text-sm text-slate-300 max-w-xl">
+              La distribución de las 44 figuras permite representar a las grandes referencias del Levante UD: desde
+              mascotas y presidentes hasta entrenadores y jugadores que han marcado época.
+            </p>
+          </div>
+          <div class="text-xs text-slate-400 max-w-sm">
+            <p>
+              El proyecto contempla 2 mascotas, 4 presidentes, 4 entrenadores y 34 jugadores, incluyendo nombres como
+              Cruyff, Wilkes, Caszely, Morales, Iborra, etc., integrados en un recorrido completo por la historia del
+              club.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6">
+          <!-- Mascotas y presidentes -->
+          <div class="relative bg-slate-950/70 border border-slate-800 rounded-3xl">
+            <div class="absolute inset-0 rounded-3xl border border-slate-600/70 translate-x-1 translate-y-1 pointer-events-none"></div>
+            <div class="relative p-6 flex flex-col gap-4">
+              <h3 class="text-xs font-semibold text-slate-100 uppercase tracking-[0.2em]">
+                Mascotas y presidentes
+              </h3>
+              <p class="text-sm text-slate-300">
+                Las 2 mascotas del club y 4 presidentes clave en la historia del Levante UD cuentan con su propia figura
+                a tamaño real, reforzando la identidad institucional y el vínculo emocional con la afición.
+              </p>
+              <ul class="mt-1 text-sm text-slate-300 space-y-1">
+                <li class="flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
+                  2 mascotas del Levante UD
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
+                  4 presidentes representativos
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Entrenadores -->
+          <div class="relative bg-slate-950/70 border border-slate-800 rounded-3xl">
+            <div class="absolute inset-0 rounded-3xl border border-slate-600/70 translate-x-1 translate-y-1 pointer-events-none"></div>
+            <div class="relative p-6 flex flex-col gap-4">
+              <h3 class="text-xs font-semibold text-slate-100 uppercase tracking-[0.2em]">
+                Entrenadores
+              </h3>
+              <p class="text-sm text-slate-300">
+                4 entrenadores que han dejado huella en el banquillo del Levante UD forman parte del recorrido, poniendo
+                en valor su papel en la evolución deportiva del club.
+              </p>
+              <ul class="mt-1 text-sm text-slate-300 space-y-1">
+                <li class="flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
+                  4 entrenadores históricos
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Jugadores -->
+          <div class="relative bg-slate-950/70 border border-slate-800 rounded-3xl">
+            <div class="absolute inset-0 rounded-3xl border border-slate-600/70 translate-x-1 translate-y-1 pointer-events-none"></div>
+            <div class="relative p-6 flex flex-col gap-4">
+              <h3 class="text-xs font-semibold text-slate-100 uppercase tracking-[0.2em]">
+                Jugadores legendarios
+              </h3>
+              <p class="text-sm text-slate-300">
+                34 jugadores completan el paseo por la historia, con figuras que recuerdan a grandes nombres que han
+                vestido la camiseta del Levante UD.
+              </p>
+              <p class="text-sm text-slate-300">
+                Entre ellos se mencionan jugadores como Cruyff, Wilkes, Caszely, Morales, Iborra, etc., que conectan
+                generaciones de aficionados y refuerzan el orgullo granota.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Patrocinio / Pricing -->
+    <section id="patrocinio" class="bg-gradient-to-b from-slate-950 via-slate-950 to-slate-900">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
+        <div class="max-w-3xl mx-auto text-center mb-10">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.3em] text-sky-300 mb-3">
+            Patrocinio
+          </p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-50 mb-4">
+            Una figura, una puerta, una historia. Un soporte de patrocinio único.
+          </h2>
+          <p class="text-sm text-slate-300">
+            El patrocinio de cada figura ofrece presencia física en el estadio, conexión digital mediante QR y un
+            paquete de réplicas para activar la marca con clientes, empleados y acciones promocionales.
+          </p>
+        </div>
+
+        <div class="max-w-4xl mx-auto grid lg:grid-cols-[1.4fr,1fr] gap-8 items-start">
+          <!-- Tarjeta principal -->
+          <div class="relative bg-slate-950/80 border border-sky-500/60 rounded-3xl shadow-[0_0_50px_rgba(56,189,248,0.25)]">
+            <div class="absolute inset-0 rounded-3xl border border-slate-600/80 translate-x-1 translate-y-1 pointer-events-none"></div>
+            <div class="relative p-7 sm:p-8 flex flex-col gap-6">
+              <div class="absolute -top-3 left-7 inline-flex items-center rounded-full bg-sky-500 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-950">
+                Oportunidad de patrocinio
+              </div>
+
+              <div class="flex flex-wrap items-end justify-between gap-4 pt-2">
+                <div>
+                  <p class="text-[10px] uppercase tracking-[0.2em] text-slate-400 mb-1">
+                    Patrocinio por figura
+                  </p>
+                  <p class="text-3xl font-extrabold text-slate-50">
+                    8.900€ <span class="text-base font-semibold text-slate-300">+ IVA</span>
+                  </p>
+                </div>
+                <div class="text-right text-[11px] text-slate-300">
+                  <p>Incluye peana con logo del patrocinador</p>
+                  <p>y 100 réplicas de 12cm por figura patrocinada.</p>
+                </div>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4 text-sm">
+                <div class="relative bg-slate-950/80 border border-slate-800 rounded-2xl">
+                  <div class="absolute inset-0 rounded-2xl border border-slate-600/70 translate-x-1 translate-y-1 pointer-events-none"></div>
+                  <div class="relative p-4">
+                    <p class="text-[10px] uppercase tracking-[0.2em] text-slate-400 mb-1">
+                      Peana con logo
+                    </p>
+                    <p class="text-slate-100 font-semibold mb-1">
+                      Visibilidad en la puerta del estadio
+                    </p>
+                    <p class="text-[11px] text-slate-400">
+                      El logo del patrocinador se integra en la peana de la figura, visible en cada acceso al estadio.
+                    </p>
+                  </div>
+                </div>
+                <div class="relative bg-slate-950/80 border border-slate-800 rounded-2xl">
+                  <div class="absolute inset-0 rounded-2xl border border-slate-600/70 translate-x-1 translate-y-1 pointer-events-none"></div>
+                  <div class="relative p-4">
+                    <p class="text-[10px] uppercase tracking-[0.2em] text-slate-400 mb-1">
+                      100 réplicas de 12cm
+                    </p>
+                    <p class="text-slate-100 font-semibold mb-1">
+                      Activación de marca tangible
+                    </p>
+                    <p class="text-[11px] text-slate-400">
+                      Cada patrocinador recibe 100 réplicas de 12cm de la figura para acciones con clientes, empleados o
+                      promociones.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="rounded-2xl bg-slate-950/80 border border-slate-800 p-4 text-[11px] text-slate-300">
+                <p class="font-semibold text-slate-100 mb-1">
+                  Beneficio para el club
+                </p>
+                <p>
+                  El beneficio para el club es de 2.000€ por muñeco, además de 4.400 réplicas gratis en total. El total
+                  de ingreso estimado del proyecto asciende a 219.780€.
+                </p>
+              </div>
+
+              <div class="flex flex-wrap gap-3">
+                <a
+                  href="#contacto"
+                  class="inline-flex flex-1 items-center justify-center rounded-full bg-sky-500 px-6 py-3 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-slate-950 hover:bg-sky-400 transition-colors"
+                >
+                  Solicitar propuesta detallada
+                </a>
+                <a
+                  href="#estadisticas"
+                  class="inline-flex items-center justify-center rounded-full border border-slate-500 px-6 py-3 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-slate-100 hover:border-sky-400 hover:text-sky-300 transition-colors"
+                >
+                  Ver datos del proyecto
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Resumen club -->
+          <div class="relative bg-slate-950/70 border border-slate-800 rounded-3xl">
+            <div class="absolute inset-0 rounded-3xl border border-slate-600/70 translate-x-1 translate-y-1 pointer-events-none"></div>
+            <div class="relative p-6 flex flex-col gap-4 text-sm">
+              <h3 class="text-xs font-semibold text-slate-100 uppercase tracking-[0.2em]">
+                Resumen para el club
+              </h3>
+              <p class="text-slate-300">
+                “Un paseo por la Historia del Levante UD” combina patrimonio, experiencia de aficionado y retorno
+                económico, con un modelo de patrocinio claro y escalable.
+              </p>
+              <ul class="space-y-2 text-slate-300 text-sm">
+                <li class="flex items-start gap-2">
+                  <span class="mt-1 w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                  <span>Beneficio de 2.000€ por muñeco para el club.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="mt-1 w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                  <span>4.400 réplicas gratis para el club.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="mt-1 w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                  <span>Total ingreso estimado del proyecto: 219.780€.</span>
+                </li>
+              </ul>
+              <div class="mt-2 rounded-2xl bg-slate-950/80 border border-slate-800 p-4 text-[11px] text-slate-300">
+                <p>
+                  El proyecto refuerza la identidad del Levante UD, genera nuevos activos comerciales y crea un recorrido
+                  icónico para abonados, visitantes y patrocinadores.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="bg-slate-950">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
+        <div class="max-w-3xl mx-auto mb-10 text-center">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.3em] text-sky-300 mb-3">
+            Contacto
+          </p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-50 mb-4">
+            Conectemos Merchandream, Levante UD y tu marca
+          </h2>
+          <p class="text-sm text-slate-300">
+            Completa el formulario para recibir una propuesta personalizada sobre “Un paseo por la Historia del Levante
+            UD” y las opciones de patrocinio disponibles.
+          </p>
+        </div>
+
+        <div class="max-w-3xl mx-auto relative bg-slate-950/80 border border-slate-800 rounded-3xl">
+          <div class="absolute inset-0 rounded-3xl border border-slate-600/70 translate-x-1 translate-y-1 pointer-events-none"></div>
+          <div class="relative p-6 sm:p-8">
+            <form class="space-y-6">
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="nombre" class="block text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-300 mb-2">
+                    Nombre
+                  </label>
+                  <input
+                    type="text"
+                    id="nombre"
+                    name="nombre"
+                    class="w-full rounded-xl border border-slate-700 bg-slate-950/70 px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500"
+                    placeholder="Tu nombre"
+                  />
+                </div>
+                <div>
+                  <label for="empresa" class="block text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-300 mb-2">
+                    Empresa
+                  </label>
+                  <input
+                    type="text"
+                    id="empresa"
+                    name="empresa"
+                    class="w-full rounded-xl border border-slate-700 bg-slate-950/70 px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500"
+                    placeholder="Nombre de la empresa"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="email" class="block text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-300 mb-2">
+                  Email
+                </label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  class="w-full rounded-xl border border-slate-700 bg-slate-950/70 px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500"
+                  placeholder="tuemail@empresa.com"
+                />
+              </div>
+
+              <div>
+                <label for="mensaje" class="block text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-300 mb-2">
+                  Mensaje
+                </label>
+                <textarea
+                  id="mensaje"
+                  name="mensaje"
+                  rows="5"
+                  class="w-full rounded-xl border border-slate-700 bg-slate-950/70 px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500"
+                  placeholder="Cuéntanos qué tipo de patrocinio te interesa y cómo te gustaría activar tu marca."
+                ></textarea>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-4">
+                <p class="text-[11px] text-slate-400 max-w-xs">
+                  Al enviar este formulario, podremos contactarte para compartir una propuesta adaptada a tus objetivos
+                  de marca en el entorno del Levante UD.
+                </p>
+                <button
+                  type="submit"
+                  class="inline-flex items-center justify-center rounded-full bg-sky-500 px-6 py-3 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-slate-950 hover:bg-sky-400 transition-colors"
+                >
+                  Enviar mensaje
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-950 border-t border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-slate-500">
+      <p>
+        Proyecto comercial: “Un paseo por la Historia del Levante UD” · Merchandream x Levante UD
+      </p>
+      <p>
+        Estadio Ciutat de València · 44 puertas, 44 historias.
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
