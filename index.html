@@ -1,862 +1,1782 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
-  <meta charset="UTF-8" />
-  <title>Un paseo por la Historia del Levante UD | Merchandream</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Font Awesome CDN (iconos RRSS / UI) -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Merchandream × Levante UD | Un Paseo por la Historia</title>
   <link
-    rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-    integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
-    crossorigin="anonymous"
-    referrerpolicy="no-referrer"
-  />
-
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@400;500&display=swap"
+    rel="stylesheet">
   <style>
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --granota-red: #8B0D32;
+      --granota-blue: #004D98;
+      --granota-blue-dark: #002D58;
+      --granota-blue-light: #0055A4;
+      --accent: #C5A059;
+      --ink: #0A0A0C;
+      --white: #F5F0E8;
+      --grey: #0d1f33;
+      --grey-mid: #132840;
+      --text-muted: #6a8aaa;
+    }
+
     html {
       scroll-behavior: smooth;
     }
+
+    body {
+      background: var(--ink);
+      color: var(--white);
+      font-family: 'Barlow', sans-serif;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      opacity: 0.03;
+      pointer-events: none;
+      z-index: 9999;
+      animation: grain 0.5s steps(2) infinite;
+    }
+
+    @keyframes grain {
+      0%, 100% { transform: translate(0, 0) }
+      10% { transform: translate(-2%, -3%) }
+      20% { transform: translate(3%, 1%) }
+      30% { transform: translate(-1%, 4%) }
+      40% { transform: translate(2%, -2%) }
+      50% { transform: translate(-3%, 2%) }
+      60% { transform: translate(1%, -1%) }
+      70% { transform: translate(-2%, 3%) }
+      80% { transform: translate(3%, -3%) }
+      90% { transform: translate(-1%, 2%) }
+    }
+
+    #cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 34px;
+      height: 34px;
+      pointer-events: none;
+      z-index: 10000;
+      transform: translate(-50%, -50%);
+    }
+
+    #cursor svg {
+      width: 100%;
+      height: 100%;
+      transition: transform 0.15s ease;
+    }
+
+    #cursor.hovering svg {
+      transform: scale(1.5);
+    }
+
+    #cursor-trail {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 9px;
+      height: 9px;
+      background: var(--accent);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      opacity: 0.5;
+    }
+
+    .bg-balls {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .bg-ball {
+      position: absolute;
+      border-radius: 50%;
+      animation: floatBall linear infinite;
+    }
+
+    @keyframes floatBall {
+      0% { transform: translateY(110vh) rotate(0deg); }
+      100% { transform: translateY(-20vh) rotate(720deg); }
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 18px 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(to bottom, rgba(10, 10, 12, 0.98) 0%, transparent 100%);
+      transition: background 0.3s, backdrop-filter 0.3s;
+    }
+
+    .nav-collab {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-badge {
+      font-family: 'Anton', sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      padding: 6px 14px;
+      border: 2px solid var(--accent);
+      color: var(--accent);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .nav-x {
+      color: var(--text-muted);
+      font-family: 'Anton', sans-serif;
+      font-size: 16px;
+    }
+
+    .nav-badge-blue {
+      font-family: 'Anton', sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      padding: 6px 14px;
+      border: 2px solid var(--granota-red);
+      color: var(--granota-red);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--white);
+      text-decoration: none;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.7;
+      transition: opacity 0.2s, color 0.2s;
+    }
+
+    .nav-links a:hover {
+      opacity: 1;
+      color: var(--granota-red);
+    }
+
+    .nav-cta {
+      background: var(--accent) !important;
+      color: var(--ink) !important;
+      padding: 9px 22px;
+      font-weight: 700 !important;
+      opacity: 1 !important;
+    }
+
+    .nav-cta:hover {
+      background: #b89a00 !important;
+    }
+
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      z-index: 1002;
+    }
+
+    .nav-hamburger span {
+      display: block;
+      width: 26px;
+      height: 2px;
+      background: var(--white);
+      transition: all 0.3s;
+    }
+
+    .nav-hamburger.open span:nth-child(1) {
+      transform: rotate(45deg) translate(5px, 5px);
+    }
+
+    .nav-hamburger.open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .nav-hamburger.open span:nth-child(3) {
+      transform: rotate(-45deg) translate(5px, -5px);
+    }
+
+    .mobile-menu {
+      position: fixed;
+      inset: 0;
+      background: var(--ink);
+      z-index: 1001;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      transform: translateX(100%);
+      transition: transform 0.4s cubic-bezier(0.76, 0, 0.24, 1);
+    }
+
+    .mobile-menu.open {
+      transform: translateX(0);
+    }
+
+    .mobile-menu a {
+      font-family: 'Anton', sans-serif;
+      font-size: 44px;
+      text-transform: uppercase;
+      color: var(--white);
+      text-decoration: none;
+      transition: color 0.2s;
+      letter-spacing: 0.04em;
+    }
+
+    .mobile-menu a:hover {
+      color: var(--granota-red);
+    }
+
+    .mobile-menu-cta {
+      background: var(--accent);
+      color: var(--ink) !important;
+      padding: 16px 48px;
+      font-size: 28px !important;
+      margin-top: 16px;
+    }
+
+    .marquee-wrap {
+      background: var(--accent);
+      overflow: hidden;
+      white-space: nowrap;
+      border-top: 2px solid #b89a00;
+      border-bottom: 2px solid #b89a00;
+      position: relative;
+      z-index: 100;
+    }
+
+    .marquee-track {
+      display: inline-flex;
+      animation: marquee 20s linear infinite;
+    }
+
+    .marquee-item {
+      font-family: 'Anton', sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink);
+      padding: 10px 28px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .marquee-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--granota-blue);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0) }
+      to { transform: translateX(-50%) }
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      position: relative;
+      background: linear-gradient(rgba(10,10,12,0.65), rgba(10,10,12,0.65)), url('./assets/Blau1.png') center/cover;
+      background-attachment: fixed;
+      background-position: center 20%;
+    }
+
+    @media (max-width:1024px) {
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        background-attachment: scroll;
+        background-size: cover;
+        background-position: center 20%;
+        min-height: 100svh;
+      }
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(10, 10, 12, 0.3);
+      pointer-events: none;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 140px 60px 80px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-collab-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 28px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--granota-red);
+    }
+
+    .hero-collab-tag::before {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 2px;
+      background: var(--granota-red);
+    }
+
+    .hero-title {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(56px, 7.5vw, 110px);
+      line-height: 0.9;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+
+    .hero-title .line-outline {
+      -webkit-text-stroke: 2px var(--granota-blue);
+      color: transparent;
+      display: block;
+      letter-spacing: 0.08em;
+    }
+
+    .hero-title .line-gold {
+      color: var(--accent);
+      display: block;
+    }
+
+    .hero-title .line-white {
+      color: var(--white);
+      display: block;
+    }
+
+    .hero-title .line-photocall {
+      font-family: 'Anton', sans-serif;
+      color: var(--accent);
+      display: block;
+      font-size: clamp(28px, 3.5vw, 62px);
+      letter-spacing: 0.04em;
+      text-shadow: 0 2px 18px rgba(197, 160, 89, 0.25), 0 1px 6px rgba(10, 10, 12, 0.8);
+      margin-top: 8px;
+      opacity: 0.9;
+    }
+
+    .hero-desc {
+      font-size: 16px;
+      line-height: 1.75;
+      color: rgba(245, 240, 232, 0.7);
+      max-width: 460px;
+      margin-bottom: 44px;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .pill-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 15px 34px;
+      border: 2px solid transparent;
+      transition: all 0.25s ease;
+    }
+
+    .pill-cta-primary {
+      background: var(--accent);
+      color: var(--ink);
+      border-color: var(--accent);
+    }
+
+    .pill-cta-primary:hover {
+      background: transparent;
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .pill-cta-secondary {
+      background: transparent;
+      color: var(--granota-red);
+      border-color: var(--granota-red);
+    }
+
+    .pill-cta-secondary:hover {
+      background: var(--granota-red);
+      color: var(--white);
+      border-color: var(--granota-red);
+    }
+
+    .pill-cta-arrow {
+      font-size: 18px;
+      transition: transform 0.2s;
+    }
+
+    .pill-cta:hover .pill-cta-arrow {
+      transform: translateX(5px);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 36px;
+      margin-top: 56px;
+      padding-top: 36px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      flex-wrap: wrap;
+    }
+
+    .hero-stat-num {
+      font-family: 'Anton', sans-serif;
+      font-size: 38px;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .hero-stat-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .hero-right {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .hero-ball-wrap {
+      position: relative;
+      z-index: 2;
+      animation: heroBounce 3s ease-in-out infinite;
+    }
+
+    @keyframes heroBounce {
+      0%, 100% { transform: translateY(0) }
+      50% { transform: translateY(-24px) }
+    }
+
+    .hero-ball-wrap svg {
+      width: clamp(220px, 28vw, 380px);
+      height: auto;
+      filter: drop-shadow(0 24px 48px rgba(139, 13, 50, 0.4));
+    }
+
+    .hero-glow {
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(139, 13, 50, 0.35) 0%, rgba(0, 77, 152, 0.15) 50%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .hero-right-label {
+      position: absolute;
+      bottom: 40px;
+      right: 36px;
+      font-family: 'Anton', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(245, 240, 232, 0.25);
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+    }
+
+    .section {
+      padding: 110px 60px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 20px;
+    }
+
+    .section-tag::before {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--granota-red);
+    }
+
+    .section-title {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(36px, 4.5vw, 72px);
+      line-height: 0.95;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .accent-gold {
+      color: var(--accent);
+    }
+
+    .accent-blue {
+      color: var(--granota-red);
+    }
+
+    .stats-band {
+      background: var(--granota-blue);
+      padding: 56px 60px;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .stats-band::before {
+      content: '';
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 320px;
+      height: 320px;
+      background: rgba(197, 160, 89, 0.07);
+      border-radius: 50%;
+    }
+
+    .stats-band::after {
+      content: '';
+      position: absolute;
+      bottom: -40px;
+      left: -40px;
+      width: 200px;
+      height: 200px;
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 50%;
+    }
+
+    .stats-band-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .stat-block {
+      border-left: 1px solid rgba(255, 255, 255, 0.15);
+      padding-left: 32px;
+    }
+
+    .stat-block:first-child {
+      border-left: none;
+      padding-left: 0;
+    }
+
+    .stat-num {
+      font-family: 'Anton', sans-serif;
+      font-size: 56px;
+      line-height: 1;
+      color: var(--accent);
+      display: block;
+    }
+
+    .stat-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.65);
+      margin-top: 6px;
+      display: block;
+    }
+
+    .club-section {
+      background: var(--grey);
+    }
+
+    .club-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: start;
+      margin-top: 56px;
+    }
+
+    .social-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .social-card {
+      background: var(--grey-mid);
+      padding: 18px 20px;
+      border-left: 3px solid var(--accent);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .social-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .social-num {
+      font-family: 'Anton', sans-serif;
+      font-size: 26px;
+      color: var(--accent);
+    }
+
+    .club-img-wrap {
+      position: relative;
+      aspect-ratio: 4/3;
+      background: var(--grey-mid);
+      overflow: hidden;
+      border-left: 4px solid var(--granota-red);
+      padding-left: 20px;
+    }
+
+    .club-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(0.2) contrast(1.1);
+    }
+
+    .club-img-wrap::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 2px solid var(--granota-blue);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .pabellon-section {
+      background: var(--ink);
+    }
+
+    .pabellon-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      margin-top: 52px;
+    }
+
+    .pabellon-card {
+      background: var(--grey-mid);
+      padding: 44px;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s;
+    }
+
+    .pabellon-card:hover {
+      background: #1a3050;
+    }
+
+    .pabellon-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--granota-red);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.35s ease;
+    }
+
+    .pabellon-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .pabellon-card-img {
+      width: 100%;
+      aspect-ratio: 16/9;
+      object-fit: cover;
+      display: block;
+      opacity: 0.5;
+      margin-bottom: 24px;
+      background: var(--grey);
+    }
+
+    .pabellon-card-title {
+      font-family: 'Anton', sans-serif;
+      font-size: 22px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      color: var(--white);
+    }
+
+    .pabellon-card-body {
+      font-size: 15px;
+      line-height: 1.7;
+      color: rgba(245, 240, 232, 0.62);
+    }
+
+    .afluencia-card {
+      background: var(--grey-mid);
+      padding: 44px;
+      border-left: 4px solid var(--accent);
+      margin-top: 2px;
+    }
+
+    .afluencia-list {
+      list-style: none;
+      margin-top: 18px;
+    }
+
+    .afluencia-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      font-size: 15px;
+      line-height: 1.6;
+      color: rgba(245, 240, 232, 0.72);
+      padding: 13px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .afluencia-list li:last-child {
+      border-bottom: none;
+    }
+
+    .afluencia-list li::before {
+      content: '';
+      display: block;
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 7px;
+    }
+
+    .producto-section {
+      background: var(--ink);
+    }
+
+    .producto-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: start;
+      margin-top: 52px;
+    }
+
+    .producto-spec-list {
+      list-style: none;
+      margin-top: 28px;
+    }
+
+    .producto-spec-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 15px;
+    }
+
+    .spec-key {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      font-size: 12px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .spec-val {
+      color: var(--accent);
+      font-weight: 600;
+      text-align: right;
+      max-width: 60%;
+    }
+
+    .producto-img-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .producto-img-main {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      display: block;
+      background: var(--grey-mid);
+      opacity: 0.6;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .producto-desc {
+      font-size: 16px;
+      line-height: 1.8;
+      color: rgba(245, 240, 232, 0.72);
+    }
+
+    .highlight-box {
+      background: rgba(139, 13, 50, 0.15);
+      border: 1px solid rgba(139, 13, 50, 0.45);
+      padding: 26px;
+      margin-top: 28px;
+    }
+
+    .highlight-box p {
+      font-size: 15px;
+      line-height: 1.7;
+      color: rgba(245, 240, 232, 0.82);
+    }
+
+    .patrocinio-section {
+      background: var(--grey);
+    }
+
+    .patrocinio-layout {
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      gap: 72px;
+      align-items: start;
+      margin-top: 52px;
+    }
+
+    .patrocinio-desc {
+      font-size: 16px;
+      line-height: 1.8;
+      color: rgba(245, 240, 232, 0.72);
+      margin-bottom: 28px;
+    }
+
+    .includes-list {
+      list-style: none;
+    }
+
+    .includes-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      font-size: 15px;
+      line-height: 1.6;
+      color: rgba(245, 240, 232, 0.72);
+      padding: 13px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .includes-list li:last-child {
+      border-bottom: none;
+    }
+
+    .includes-list li::before {
+      content: '';
+      display: block;
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 7px;
+    }
+
+    .patrocinio-side {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .cost-card {
+      background: var(--granota-blue);
+      padding: 44px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cost-card::before {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      pointer-events: none;
+    }
+
+    .cost-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600;
+      font-size: 11px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.55);
+      margin-bottom: 14px;
+    }
+
+    .cost-price {
+      font-family: 'Anton', sans-serif;
+      font-size: 52px;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .cost-iva {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.5);
+      margin-top: 6px;
+      letter-spacing: 0.1em;
+    }
+
+    .pago-card {
+      background: var(--grey-mid);
+      padding: 32px;
+      border-top: 3px solid var(--accent);
+    }
+
+    .pago-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 18px;
+    }
+
+    .pago-step {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 11px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 14px;
+      color: rgba(245, 240, 232, 0.72);
+    }
+
+    .pago-step:last-child {
+      border-bottom: none;
+    }
+
+    .pago-step-num {
+      width: 28px;
+      height: 28px;
+      background: var(--accent);
+      color: var(--ink);
+      font-family: 'Anton', sans-serif;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .pago-note {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 14px;
+      line-height: 1.5;
+    }
+
+    .club-bonus {
+      background: rgba(197, 160, 89, 0.08);
+      border: 1px solid rgba(197, 160, 89, 0.3);
+      padding: 28px;
+      margin-top: 28px;
+    }
+
+    .club-bonus-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .contact-section {
+      background: var(--grey);
+      text-align: center;
+      padding: 140px 60px;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .contact-section::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(139, 13, 50, 0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .contact-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .contact-title {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(44px, 6.5vw, 88px);
+      line-height: 0.92;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .contact-sub {
+      font-size: 17px;
+      color: rgba(245, 240, 232, 0.58);
+      margin-bottom: 48px;
+      line-height: 1.75;
+    }
+
+    .contact-ctas {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    footer {
+      background: #020c18;
+      padding: 36px 60px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 18px;
+      z-index: 1;
+      position: relative;
+    }
+
+    .footer-brand {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .footer-brand span {
+      color: var(--accent);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: var(--granota-red);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(36px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.45s; }
+
+    @media (max-width:1024px) {
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+
+      .hero-right {
+        display: none;
+      }
+
+      .hero-left {
+        padding: 120px 32px 72px;
+      }
+
+      .club-grid,
+      .producto-layout,
+      .patrocinio-layout,
+      .pabellon-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .stats-band-inner {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      nav {
+        padding: 14px 20px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .nav-hamburger {
+        display: flex;
+      }
+
+      .section {
+        padding: 80px 20px;
+      }
+
+      .stats-band {
+        padding: 52px 20px;
+      }
+
+      footer {
+        padding: 28px 20px;
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    @media (max-width:640px) {
+      .hero-left {
+        padding: 100px 16px 60px;
+      }
+
+      .hero-stats {
+        gap: 20px;
+      }
+
+      .hero-stat-num {
+        font-size: 30px;
+      }
+
+      .cost-price {
+        font-size: 38px;
+      }
+
+      .stats-band-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .stat-block {
+        border-left: 2px solid rgba(255, 255, 255, 0.15) !important;
+        padding-left: 20px !important;
+      }
+    }
   </style>
-
-  <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      const menuBtn = document.getElementById("menu-btn");
-      const mobileMenu = document.getElementById("mobile-menu");
-      const closeMenuBtn = document.getElementById("close-menu-btn");
-      const mobileLinks = document.querySelectorAll(".mobile-nav-link");
-
-      function openMenu() {
-        mobileMenu.classList.remove("hidden");
-      }
-
-      function closeMenu() {
-        mobileMenu.classList.add("hidden");
-      }
-
-      menuBtn.addEventListener("click", openMenu);
-      closeMenuBtn.addEventListener("click", closeMenu);
-      mobileLinks.forEach((link) =>
-        link.addEventListener("click", () => {
-          closeMenu();
-        })
-      );
-    });
-  </script>
 </head>
-<body class="bg-slate-950 text-slate-50 font-sans antialiased">
-  <!-- Overlay menú móvil -->
-  <div
-    id="mobile-menu"
-    class="fixed inset-0 z-40 hidden bg-slate-950/95 backdrop-blur flex flex-col"
-  >
-    <div class="flex items-center justify-between px-6 py-4 border-b border-slate-800">
-      <div class="flex items-center gap-3">
-        <div class="w-9 h-9 bg-slate-900 border border-slate-700 rounded-full flex items-center justify-center">
-          <span class="text-[10px] font-bold tracking-tight">LOGO</span>
-        </div>
-        <span class="text-xs font-semibold tracking-[0.18em] uppercase text-slate-300">
-          Merchandream x Levante UD
-        </span>
-      </div>
-      <button
-        id="close-menu-btn"
-        class="text-slate-200 hover:text-white transition-colors"
-        aria-label="Cerrar menú"
-      >
-        <i class="fa-solid fa-xmark text-2xl"></i>
-      </button>
-    </div>
 
-    <nav class="flex-1 flex flex-col items-center justify-center gap-8 text-center">
-      <a href="#hero" class="mobile-nav-link text-xl font-semibold tracking-wide hover:text-sky-400 transition-colors">
-        Inicio
-      </a>
-      <a href="#estadisticas" class="mobile-nav-link text-xl font-semibold tracking-wide hover:text-sky-400 transition-colors">
-        Estadísticas
-      </a>
-      <a href="#propuesta" class="mobile-nav-link text-xl font-semibold tracking-wide hover:text-sky-400 transition-colors">
-        La Propuesta
-      </a>
-      <a href="#puertas" class="mobile-nav-link text-xl font-semibold tracking-wide hover:text-sky-400 transition-colors">
-        Puertas de la Historia
-      </a>
-      <a href="#patrocinio" class="mobile-nav-link text-xl font-semibold tracking-wide hover:text-sky-400 transition-colors">
-        Patrocinio
-      </a>
-      <a href="#contacto" class="mobile-nav-link text-xl font-semibold tracking-wide hover:text-sky-400 transition-colors">
-        Contacto
-      </a>
-    </nav>
+<body>
+
+  <div class="bg-balls" id="bgBalls"></div>
+
+  <div id="cursor">
+    <svg viewBox="0 0 34 34" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="17" cy="17" r="15" fill="#C5A059" stroke="#0A0A0A" stroke-width="1.2" />
+      <path d="M4,10 Q17,4 30,10" fill="none" stroke="#0A0A0A" stroke-width="1.4" stroke-linecap="round" />
+      <path d="M4,24 Q17,30 30,24" fill="none" stroke="#0A0A0A" stroke-width="1.4" stroke-linecap="round" />
+      <path d="M10,4 Q4,17 10,30" fill="none" stroke="#0A0A0A" stroke-width="1.4" stroke-linecap="round" />
+      <path d="M24,4 Q30,17 24,30" fill="none" stroke="#0A0A0A" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="4" y1="17" x2="30" y2="17" stroke="#0A0A0A" stroke-width="0.8" opacity="0.4" />
+      <line x1="17" y1="4" x2="17" y2="30" stroke="#0A0A0A" stroke-width="0.8" opacity="0.4" />
+    </svg>
+  </div>
+  <div id="cursor-trail"></div>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#club" onclick="closeMobile()">El Club</a>
+    <a href="#pabellon" onclick="closeMobile()">Pabellón</a>
+    <a href="#figura" onclick="closeMobile()">Figura</a>
+    <a href="#patrocinio" onclick="closeMobile()">Patrocinio</a>
+    <a href="#contacto" onclick="closeMobile()" class="mobile-menu-cta">Contactar</a>
   </div>
 
-  <!-- Header -->
-  <header class="sticky top-0 z-30 bg-slate-950/90 backdrop-blur border-b border-slate-800">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16">
-        <!-- Logo -->
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 bg-slate-900 border border-slate-700 rounded-full flex items-center justify-center">
-            <span class="text-[10px] font-bold tracking-tight">LOGO</span>
-          </div>
-          <div class="flex flex-col leading-tight">
-            <span class="text-[10px] font-semibold uppercase tracking-[0.22em] text-slate-400">
-              Merchandream x Levante UD
-            </span>
-            <span class="text-sm font-semibold text-slate-100">
-              Un paseo por la Historia
-            </span>
-          </div>
+  <nav id="mainNav">
+    <div class="nav-collab">
+      <span class="nav-badge">Merchandream</span>
+      <span class="nav-x">×</span>
+      <span class="nav-badge-blue">Levante UD</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#club">El Club</a></li>
+      <li><a href="#pabellon">Pabellón</a></li>
+      <li><a href="#figura">Figura</a></li>
+      <li><a href="#patrocinio">Patrocinio</a></li>
+      <li><a href="#contacto" class="nav-cta">Contactar</a></li>
+    </ul>
+    <button class="nav-hamburger" id="hamburger" onclick="toggleMobile()" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hero-collab-tag reveal">Merchandream × Levante UD</div>
+      <h1 class="hero-title reveal reveal-delay-1">
+        <span class="line-outline">UN</span>
+        <span class="line-gold">PASEO</span>
+        <span class="line-white">POR LA HISTORIA.</span>
+        <span class="line-photocall">— TU PHOTOCALL PERMANENTE</span>
+      </h1>
+      <p class="hero-desc reveal reveal-delay-2">Con más de 100 años de historia, el Levante UD no es solo un club de fútbol, es el alma de una afición resistente y fiel. Esta exposición rinde homenaje a los pioneros, ídolos y cada seguidor que ha portado con orgullo los colores azul y granate.</p>
+      <div class="hero-cta-group reveal reveal-delay-3">
+        <a href="#patrocinio" class="pill-cta pill-cta-primary">Ver propuesta <span class="pill-cta-arrow">→</span></a>
+        <a href="#club" class="pill-cta pill-cta-secondary">Descubrir</a>
+      </div>
+      <div class="hero-stats reveal reveal-delay-4">
+        <div class="hero-stat">
+          <div class="hero-stat-num">100+</div>
+          <div class="hero-stat-label">Años Historia</div>
         </div>
-
-        <!-- Nav desktop -->
-        <nav class="hidden md:flex items-center gap-8 text-xs font-medium uppercase tracking-[0.18em]">
-          <a href="#estadisticas" class="text-slate-200 hover:text-sky-400 transition-colors">
-            Estadísticas
-          </a>
-          <a href="#propuesta" class="text-slate-200 hover:text-sky-400 transition-colors">
-            La Propuesta
-          </a>
-          <a href="#puertas" class="text-slate-200 hover:text-sky-400 transition-colors">
-            Puertas
-          </a>
-          <a href="#patrocinio" class="text-slate-200 hover:text-sky-400 transition-colors">
-            Patrocinio
-          </a>
-          <a
-            href="#contacto"
-            class="inline-flex items-center rounded-full border border-sky-500/70 bg-sky-500/10 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-sky-100 hover:bg-sky-500 hover:text-slate-950 transition-colors"
-          >
-            Contacto
-          </a>
-        </nav>
-
-        <!-- Botón menú móvil -->
-        <button
-          id="menu-btn"
-          class="md:hidden text-slate-200 hover:text-white transition-colors"
-          aria-label="Abrir menú"
-        >
-          <i class="fa-solid fa-bars text-2xl"></i>
-        </button>
+        <div class="hero-stat">
+          <div class="hero-stat-num">∞</div>
+          <div class="hero-stat-label">Pasión Eterna</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">1.000.000+</div>
+          <div class="hero-stat-label">HABITANTES</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">20.000+</div>
+          <div class="hero-stat-label">ABONADOS</div>
+        </div>
       </div>
     </div>
-  </header>
+    <div class="hero-right">
+      <div class="hero-glow"></div>
+      <div class="hero-ball-wrap">
+        <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <!-- Gradiente de luz para efecto 3D -->
+            <radialGradient id="soccerShine" cx="35%" cy="35%" r="45%">
+              <stop offset="0%" stop-color="rgba(255,255,255,0.6)" />
+              <stop offset="100%" stop-color="rgba(255,255,255,0)" />
+            </radialGradient>
+            <!-- Sombra de profundidad -->
+            <filter id="shadowBall">
+              <feGaussianBlur in="SourceAlpha" stdDeviation="3"/>
+              <feOffset dx="0" dy="4" result="offsetblur"/>
+              <feComponentTransfer>
+                <feFuncA type="linear" slope="0.3"/>
+              </feComponentTransfer>
+              <feMerge>
+                <feMergeNode/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
 
-  <main>
-    <!-- Hero -->
-    <section
-      id="hero"
-      class="relative overflow-hidden bg-gradient-to-br from-[#001b3a] via-slate-950 to-[#6b1026]"
-    >
-      <!-- Capa decorativa -->
-      <div class="pointer-events-none absolute inset-0 opacity-40">
-        <div class="absolute -top-32 -right-32 w-80 h-80 rounded-full bg-sky-500/20 blur-3xl"></div>
-        <div class="absolute -bottom-40 -left-40 w-96 h-96 rounded-full bg-fuchsia-500/20 blur-3xl"></div>
+          <!-- Balón base - Blanco con paneles -->
+          <circle cx="150" cy="150" r="135" fill="#FFFFFF" filter="url(#shadowBall)" />
+
+          <!-- HEXÁGONOS NEGROS (patrón tradicional fútbol) -->
+          <!-- Hexágono superior central -->
+          <polygon points="150,40 175,55 175,85 150,100 125,85 125,55" fill="#000000" />
+          
+          <!-- Hexágonos alrededor del superior -->
+          <polygon points="210,70 235,85 235,115 210,130 185,115 185,85" fill="#000000" />
+          <polygon points="90,70 115,85 115,115 90,130 65,115 65,85" fill="#000000" />
+          
+          <!-- Hexágonos intermedios -->
+          <polygon points="240,120 265,135 265,165 240,180 215,165 215,135" fill="#000000" />
+          <polygon points="60,120 85,135 85,165 60,180 35,165 35,135" fill="#000000" />
+          
+          <!-- Hexágonos inferiores -->
+          <polygon points="210,170 235,185 235,215 210,230 185,215 185,185" fill="#000000" />
+          <polygon points="90,170 115,185 115,215 90,230 65,215 65,185" fill="#000000" />
+          
+          <!-- Hexágono inferior central -->
+          <polygon points="150,200 175,215 175,245 150,260 125,245 125,215" fill="#000000" />
+
+          <!-- PENTÁGONOS GRANATE (UD LEVANTE) -->
+          <!-- Arriba izquierda -->
+          <polygon points="120,65 145,65 155,85 135,100 110,85" fill="#8B0D32" opacity="0.95" />
+          
+          <!-- Arriba derecha -->
+          <polygon points="155,85 175,75 200,80 190,105 165,105" fill="#8B0D32" opacity="0.95" />
+          
+          <!-- Izquierda arriba -->
+          <polygon points="75,100 95,95 115,115 105,140 80,125" fill="#8B0D32" opacity="0.95" />
+          
+          <!-- Centro izquierda -->
+          <polygon points="65,150 85,140 110,155 100,180 75,170" fill="#8B0D32" opacity="0.95" />
+          
+          <!-- Izquierda abajo -->
+          <polygon points="75,190 100,180 120,200 110,225 85,215" fill="#8B0D32" opacity="0.95" />
+          
+          <!-- Abajo izquierda -->
+          <polygon points="115,230 140,220 160,240 140,255 115,245" fill="#8B0D32" opacity="0.95" />
+          
+          <!-- Arriba derecha superior -->
+          <polygon points="185,70 210,65 235,85 215,105 190,100" fill="#8B0D32" opacity="0.95" />
+          
+          <!-- Derecha arriba -->
+          <polygon points="220,110 245,105 265,130 245,155 220,145" fill="#8B0D32" opacity="0.95" />
+          
+          <!-- Centro derecha -->
+          <polygon points="235,160 260,150 275,175 255,200 235,185" fill="#8B0D32" opacity="0.95" />
+          
+          <!-- Derecha abajo -->
+          <polygon points="220,210 245,200 265,225 245,250 220,240" fill="#8B0D32" opacity="0.95" />
+          
+          <!-- Abajo derecha -->
+          <polygon points="160,240 185,230 210,250 190,265 160,255" fill="#8B0D32" opacity="0.95" />
+          
+          <!-- Centro abajo -->
+          <polygon points="130,260 155,250 175,265 155,280 130,275" fill="#8B0D32" opacity="0.95" />
+
+          <!-- PENTÁGONOS AZUL LEVANTE -->
+          <!-- Centro superior -->
+          <polygon points="145,70 170,65 190,85 170,105 150,100" fill="#004D98" opacity="0.95" />
+          
+          <!-- Izquierda centro -->
+          <polygon points="80,130 105,120 130,140 115,165 90,155" fill="#004D98" opacity="0.95" />
+          
+          <!-- Centro -->
+          <polygon points="130,140 165,135 180,160 160,185 135,175" fill="#004D98" opacity="0.95" />
+          
+          <!-- Derecha centro -->
+          <polygon points="195,135 220,130 245,150 230,175 205,165" fill="#004D98" opacity="0.95" />
+          
+          <!-- Centro inferior -->
+          <polygon points="150,195 175,185 195,205 175,225 150,220" fill="#004D98" opacity="0.95" />
+
+          <!-- Efecto de brillo/shine 3D -->
+          <circle cx="150" cy="150" r="135" fill="url(#soccerShine)" />
+
+          <!-- Línea de costura ecuatorial (detalle premium) -->
+          <path d="M 50,150 Q 150,130 250,150 Q 150,170 50,150" 
+                fill="none" stroke="#333333" stroke-width="1.5" opacity="0.4" />
+
+          <!-- Contorno de definición -->
+          <circle cx="150" cy="150" r="135" fill="none" stroke="#666666" stroke-width="1" opacity="0.3" />
+        </svg>
       </div>
-
-      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
-        <div class="grid lg:grid-cols-[1.2fr,1fr] gap-12 items-center">
-          <!-- Texto -->
-          <div>
-            <p class="text-[11px] font-semibold uppercase tracking-[0.3em] text-sky-300 mb-4">
-              Merchandream · Levante UD
-            </p>
-            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-50 mb-5">
-              Un paseo por la Historia
-            </h1>
-            <p class="text-sm sm:text-base text-slate-200 max-w-xl mb-6">
-              Transformamos el entorno del Ciutat de València en un recorrido vivo por las grandes figuras del club:
-              44 figuras a tamaño real, una puerta, una historia, un impacto de marca único.
-            </p>
-
-            <div class="flex flex-wrap items-center gap-5 mb-8">
-              <div class="flex items-center gap-3">
-                <div class="w-11 h-11 rounded-full border border-slate-700 bg-slate-950/60 flex items-center justify-center">
-                  <i class="fa-solid fa-users text-sky-400"></i>
-                </div>
-                <div class="text-xs">
-                  <p class="font-semibold text-slate-50 text-sm">22.000 abonados</p>
-                  <p class="text-slate-400 text-[11px]">Asistencia media ~20.000</p>
-                </div>
-              </div>
-              <div class="flex items-center gap-3">
-                <div class="w-11 h-11 rounded-full border border-slate-700 bg-slate-950/60 flex items-center justify-center">
-                  <i class="fa-solid fa-city text-sky-400"></i>
-                </div>
-                <div class="text-xs">
-                  <p class="font-semibold text-slate-50 text-sm">1M habitantes</p>
-                  <p class="text-slate-400 text-[11px]">Área metropolitana</p>
-                </div>
-              </div>
-            </div>
-
-            <div class="flex flex-wrap gap-3">
-              <a
-                href="#patrocinio"
-                class="inline-flex items-center justify-center rounded-full bg-sky-500 px-6 py-3 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-slate-950 hover:bg-sky-400 transition-colors"
-              >
-                Ver propuesta de patrocinio
-              </a>
-              <a
-                href="#contacto"
-                class="inline-flex items-center justify-center rounded-full border border-slate-500 px-6 py-3 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-slate-100 hover:border-sky-400 hover:text-sky-300 transition-colors"
-              >
-                Hablar con Merchandream
-              </a>
-            </div>
-          </div>
-
-          <!-- Tarjeta hero / ilustración -->
-          <div class="relative">
-            <div class="relative rounded-3xl bg-slate-950/70 border border-slate-700">
-              <div class="absolute inset-0 rounded-3xl border border-sky-500/40 translate-x-1 translate-y-1 pointer-events-none"></div>
-              <div class="relative p-6 sm:p-7">
-                <div class="flex items-center justify-between mb-5">
-                  <div>
-                    <p class="text-[11px] uppercase tracking-[0.22em] text-slate-400 mb-1">
-                      Estadio Ciutat de València
-                    </p>
-                    <p class="text-sm font-semibold text-slate-50">
-                      26.354 espectadores · 44 puertas de acceso
-                    </p>
-                  </div>
-                  <div class="w-11 h-11 rounded-full bg-sky-500/10 border border-sky-500/60 flex items-center justify-center">
-                    <i class="fa-solid fa-door-open text-sky-300"></i>
-                  </div>
-                </div>
-
-                <div class="grid grid-cols-2 gap-4 text-xs">
-                  <div class="space-y-1">
-                    <p class="text-[10px] uppercase tracking-[0.2em] text-slate-400">
-                      Museo
-                    </p>
-                    <p class="font-semibold text-slate-50 text-sm">1 Museo</p>
-                  </div>
-                  <div class="space-y-1">
-                    <p class="text-[10px] uppercase tracking-[0.2em] text-slate-400">
-                      Tienda
-                    </p>
-                    <p class="font-semibold text-slate-50 text-sm">1 Tienda</p>
-                  </div>
-                  <div class="space-y-1">
-                    <p class="text-[10px] uppercase tracking-[0.2em] text-slate-400">
-                      Figuras
-                    </p>
-                    <p class="font-semibold text-slate-50 text-sm">44 figuras a tamaño real</p>
-                  </div>
-                  <div class="space-y-1">
-                    <p class="text-[10px] uppercase tracking-[0.2em] text-slate-400">
-                      Materiales
-                    </p>
-                    <p class="font-semibold text-slate-50 text-sm">Fibra de vidrio / Poliresina</p>
-                  </div>
-                </div>
-
-                <div class="mt-5 rounded-2xl bg-slate-950/80 border border-slate-800 p-4 text-[11px] text-slate-300">
-                  <p class="font-semibold text-slate-100 mb-1">
-                    Un estadio que se convierte en museo al aire libre.
-                  </p>
-                  <p>
-                    Cada puerta del Ciutat de València se transforma en un punto de encuentro con la historia del
-                    Levante UD, integrando experiencia de aficionado, patrimonio del club y visibilidad de marca.
-                  </p>
-                </div>
-
-                <div class="mt-5">
-                  <img
-                    src=""
-                    alt="Vista del Estadio Ciutat de València"
-                    class="w-full h-32 sm:h-40 object-cover rounded-2xl border border-slate-800"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Estadísticas -->
-    <section id="estadisticas" class="bg-slate-950 border-t border-b border-slate-800">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16">
-        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
-          <div>
-            <p class="text-[11px] font-semibold uppercase tracking-[0.3em] text-sky-300 mb-3">
-              Alcance del Levante UD
-            </p>
-            <h2 class="text-2xl sm:text-3xl font-bold text-slate-50">
-              Un club con comunidad sólida en estadio y redes sociales
-            </h2>
-            <p class="mt-3 text-sm text-slate-300 max-w-xl">
-              El proyecto se apoya en una base de 22.000 abonados, una asistencia media cercana a los 20.000
-              espectadores y un área metropolitana de 1 millón de habitantes, amplificada por una comunidad digital
-              masiva.
-            </p>
-          </div>
-          <div class="text-xs text-slate-400 max-w-sm">
-            <p>
-              La instalación de las figuras en las 44 puertas del estadio se convierte en un contenido altamente
-              compartible, perfecto para activar campañas en X, Youtube, Facebook, Instagram y TikTok.
-            </p>
-          </div>
-        </div>
-
-        <div class="grid gap-6 md:grid-cols-3">
-          <!-- Estadio -->
-          <div class="relative bg-slate-950/70 border border-slate-800 rounded-3xl">
-            <div class="absolute inset-0 rounded-3xl border border-slate-600/70 translate-x-1 translate-y-1 pointer-events-none"></div>
-            <div class="relative p-6 flex flex-col gap-4">
-              <div class="flex items-center justify-between">
-                <h3 class="text-xs font-semibold text-slate-100 uppercase tracking-[0.2em]">
-                  Estadio y afición
-                </h3>
-                <span class="inline-flex items-center rounded-full bg-sky-500/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-sky-300">
-                  Matchday
-                </span>
-              </div>
-              <div class="space-y-3 text-sm">
-                <p class="flex items-baseline justify-between">
-                  <span class="text-slate-300">Abonados</span>
-                  <span class="font-semibold text-slate-50">22.000</span>
-                </p>
-                <p class="flex items-baseline justify-between">
-                  <span class="text-slate-300">Asistencia media</span>
-                  <span class="font-semibold text-slate-50">~20.000</span>
-                </p>
-                <p class="flex items-baseline justify-between">
-                  <span class="text-slate-300">Capacidad Ciutat de València</span>
-                  <span class="font-semibold text-slate-50">26.354 espectadores</span>
-                </p>
-                <p class="flex items-baseline justify-between">
-                  <span class="text-slate-300">Puertas de acceso</span>
-                  <span class="font-semibold text-slate-50">44 puertas</span>
-                </p>
-                <p class="flex items-baseline justify-between">
-                  <span class="text-slate-300">Área metropolitana</span>
-                  <span class="font-semibold text-slate-50">1M habitantes</span>
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <!-- RRSS -->
-          <div class="relative bg-slate-950/70 border border-slate-800 rounded-3xl">
-            <div class="absolute inset-0 rounded-3xl border border-slate-600/70 translate-x-1 translate-y-1 pointer-events-none"></div>
-            <div class="relative p-6 flex flex-col gap-4">
-              <div class="flex items-center justify-between">
-                <h3 class="text-xs font-semibold text-slate-100 uppercase tracking-[0.2em]">
-                  Comunidad digital
-                </h3>
-                <span class="inline-flex items-center rounded-full bg-fuchsia-500/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-fuchsia-300">
-                  Social
-                </span>
-              </div>
-              <div class="space-y-3 text-sm">
-                <p class="flex items-center justify-between gap-3">
-                  <span class="flex items-center gap-2 text-slate-300">
-                    <i class="fa-brands fa-x-twitter text-sky-400"></i>
-                    X
-                  </span>
-                  <span class="font-semibold text-slate-50">416.300</span>
-                </p>
-                <p class="flex items-center justify-between gap-3">
-                  <span class="flex items-center gap-2 text-slate-300">
-                    <i class="fa-brands fa-youtube text-red-500"></i>
-                    Youtube
-                  </span>
-                  <span class="font-semibold text-slate-50">150.000</span>
-                </p>
-                <p class="flex items-center justify-between gap-3">
-                  <span class="flex items-center gap-2 text-slate-300">
-                    <i class="fa-brands fa-facebook text-blue-500"></i>
-                    Facebook
-                  </span>
-                  <span class="font-semibold text-slate-50">519.000</span>
-                </p>
-                <p class="flex items-center justify-between gap-3">
-                  <span class="flex items-center gap-2 text-slate-300">
-                    <i class="fa-brands fa-instagram text-pink-500"></i>
-                    Instagram
-                  </span>
-                  <span class="font-semibold text-slate-50">320.000</span>
-                </p>
-                <p class="flex items-center justify-between gap-3">
-                  <span class="flex items-center gap-2 text-slate-300">
-                    <i class="fa-brands fa-tiktok text-slate-50"></i>
-                    TikTok
-                  </span>
-                  <span class="font-semibold text-slate-50">389.300</span>
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Negocio -->
-          <div class="relative bg-slate-950/70 border border-slate-800 rounded-3xl">
-            <div class="absolute inset-0 rounded-3xl border border-slate-600/70 translate-x-1 translate-y-1 pointer-events-none"></div>
-            <div class="relative p-6 flex flex-col gap-4">
-              <div class="flex items-center justify-between">
-                <h3 class="text-xs font-semibold text-slate-100 uppercase tracking-[0.2em]">
-                  Impacto de negocio
-                </h3>
-                <span class="inline-flex items-center rounded-full bg-emerald-500/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-emerald-300">
-                  Club
-                </span>
-              </div>
-              <div class="space-y-3 text-sm">
-                <p class="flex items-baseline justify-between">
-                  <span class="text-slate-300">Beneficio club por muñeco</span>
-                  <span class="font-semibold text-slate-50">2.000€</span>
-                </p>
-                <p class="flex items-baseline justify-between">
-                  <span class="text-slate-300">Réplicas gratis para el club</span>
-                  <span class="font-semibold text-slate-50">4.400 réplicas</span>
-                </p>
-                <p class="flex items-baseline justify-between">
-                  <span class="text-slate-300">Total ingreso estimado</span>
-                  <span class="font-semibold text-emerald-400">219.780€</span>
-                </p>
-                <div class="mt-3 rounded-2xl bg-slate-950/80 border border-slate-800 p-3 text-xs text-slate-300">
-                  <p>
-                    El proyecto “Un paseo por la Historia” genera ingresos directos para el club y
-                    multiplica los puntos de contacto con la afición y los patrocinadores.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- La Propuesta -->
-    <section id="propuesta" class="bg-gradient-to-b from-slate-950 to-slate-900">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
-        <div class="grid lg:grid-cols-2 gap-12 items-start">
-          <div>
-            <p class="text-[11px] font-semibold uppercase tracking-[0.3em] text-sky-300 mb-3">
-              La Propuesta
-            </p>
-            <h2 class="text-2xl sm:text-3xl font-bold text-slate-50 mb-4">
-              44 figuras a tamaño real en las puertas del Ciutat de València
-            </h2>
-            <p class="text-sm text-slate-300 mb-4">
-              La propuesta consiste en la instalación de 44 figuras a tamaño real en las puertas del estadio Ciutat de
-              València. Cada figura representa a una personalidad clave en la historia del Levante UD y se ubica en una
-              de las 44 puertas de acceso del estadio.
-            </p>
-            <p class="text-sm text-slate-300 mb-4">
-              Las figuras se fabrican en fibra de vidrio o poliresina, materiales resistentes y adecuados para su
-              exposición en el entorno del estadio, garantizando durabilidad y presencia visual.
-            </p>
-            <p class="text-sm text-slate-300 mb-4">
-              Cada figura incluye una peana para el patrocinador y un código QR integrado, que permite conectar la
-              experiencia física con contenido digital, historias, estadísticas y activaciones específicas.
-            </p>
-
-            <div class="mt-6 grid sm:grid-cols-2 gap-4 text-sm">
-              <div class="relative bg-slate-950/70 border border-slate-800 rounded-2xl">
-                <div class="absolute inset-0 rounded-2xl border border-slate-600/70 translate-x-1 translate-y-1 pointer-events-none"></div>
-                <div class="relative p-4">
-                  <p class="text-[10px] uppercase tracking-[0.2em] text-slate-400 mb-1">
-                    Número de figuras
-                  </p>
-                  <p class="text-lg font-semibold text-slate-50">44 figuras</p>
-                  <p class="text-[11px] text-slate-400 mt-2">
-                    Distribuidas en las 44 puertas del estadio Ciutat de València.
-                  </p>
-                </div>
-              </div>
-              <div class="relative bg-slate-950/70 border border-slate-800 rounded-2xl">
-                <div class="absolute inset-0 rounded-2xl border border-slate-600/70 translate-x-1 translate-y-1 pointer-events-none"></div>
-                <div class="relative p-4">
-                  <p class="text-[10px] uppercase tracking-[0.2em] text-slate-400 mb-1">
-                    Materiales
-                  </p>
-                  <p class="text-lg font-semibold text-slate-50">
-                    Fibra de vidrio / Poliresina
-                  </p>
-                  <p class="text-[11px] text-slate-400 mt-2">
-                    Pensadas para ofrecer realismo, resistencia y una presencia icónica.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="space-y-6">
-            <div class="relative bg-slate-950/70 border border-slate-800 rounded-3xl">
-              <div class="absolute inset-0 rounded-3xl border border-slate-600/70 translate-x-1 translate-y-1 pointer-events-none"></div>
-              <div class="relative p-6">
-                <h3 class="text-xs font-semibold text-slate-100 uppercase tracking-[0.2em] mb-4">
-                  Experiencia para el aficionado
-                </h3>
-                <p class="text-sm text-slate-300 mb-3">
-                  “Un paseo por la Historia” convierte el acceso al estadio en un recorrido temático.
-                  Cada puerta se asocia a una figura histórica, generando un punto de encuentro, fotografía y recuerdo
-                  para abonados, familias y visitantes.
-                </p>
-                <p class="text-sm text-slate-300">
-                  El QR en cada peana permite ampliar la experiencia con contenido digital, reforzando el vínculo entre
-                  el club, su historia y las marcas que se asocian al proyecto.
-                </p>
-              </div>
-            </div>
-
-            <div class="relative bg-slate-950/70 border border-slate-800 rounded-3xl">
-              <div class="absolute inset-0 rounded-3xl border border-slate-600/70 translate-x-1 translate-y-1 pointer-events-none"></div>
-              <div class="relative p-6">
-                <h3 class="text-xs font-semibold text-slate-100 uppercase tracking-[0.2em] mb-4">
-                  Visibilidad para patrocinadores
-                </h3>
-                <p class="text-sm text-slate-300 mb-3">
-                  Cada figura incluye una peana con espacio para el logo del patrocinador, asegurando una presencia
-                  constante en los días de partido y en las visitas al estadio, al museo y a la tienda.
-                </p>
-                <p class="text-sm text-slate-300">
-                  La combinación de presencia física, contenido digital vía QR y el potencial de difusión en redes
-                  sociales convierte cada figura en un soporte de comunicación de alto impacto.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Puertas de la Historia -->
-    <section id="puertas" class="bg-slate-950 border-t border-b border-slate-800">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-18">
-        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
-          <div>
-            <p class="text-[11px] font-semibold uppercase tracking-[0.3em] text-sky-300 mb-3">
-              Puertas de la Historia
-            </p>
-            <h2 class="text-2xl sm:text-3xl font-bold text-slate-50">
-              2 mascotas, 4 presidentes, 4 entrenadores y 34 jugadores
-            </h2>
-            <p class="mt-3 text-sm text-slate-300 max-w-xl">
-              La distribución de las 44 figuras permite representar a las grandes referencias del Levante UD: desde
-              mascotas y presidentes hasta entrenadores y jugadores que han marcado época.
-            </p>
-          </div>
-          <div class="text-xs text-slate-400 max-w-sm">
-            <p>
-              El proyecto contempla 2 mascotas, 4 presidentes, 4 entrenadores y 34 jugadores, incluyendo nombres como
-              Cruyff, Wilkes, Caszely, Morales, Iborra, etc., integrados en un recorrido completo por la historia del
-              club.
-            </p>
-          </div>
-        </div>
-
-        <div class="grid md:grid-cols-3 gap-6">
-          <!-- Mascotas y presidentes -->
-          <div class="relative bg-slate-950/70 border border-slate-800 rounded-3xl">
-            <div class="absolute inset-0 rounded-3xl border border-slate-600/70 translate-x-1 translate-y-1 pointer-events-none"></div>
-            <div class="relative p-6 flex flex-col gap-4">
-              <h3 class="text-xs font-semibold text-slate-100 uppercase tracking-[0.2em]">
-                Mascotas y presidentes
-              </h3>
-              <p class="text-sm text-slate-300">
-                Las 2 mascotas del club y 4 presidentes clave en la historia del Levante UD cuentan con su propia figura
-                a tamaño real, reforzando la identidad institucional y el vínculo emocional con la afición.
-              </p>
-              <ul class="mt-1 text-sm text-slate-300 space-y-1">
-                <li class="flex items-center gap-2">
-                  <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
-                  2 mascotas del Levante UD
-                </li>
-                <li class="flex items-center gap-2">
-                  <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
-                  4 presidentes representativos
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          <!-- Entrenadores -->
-          <div class="relative bg-slate-950/70 border border-slate-800 rounded-3xl">
-            <div class="absolute inset-0 rounded-3xl border border-slate-600/70 translate-x-1 translate-y-1 pointer-events-none"></div>
-            <div class="relative p-6 flex flex-col gap-4">
-              <h3 class="text-xs font-semibold text-slate-100 uppercase tracking-[0.2em]">
-                Entrenadores
-              </h3>
-              <p class="text-sm text-slate-300">
-                4 entrenadores que han dejado huella en el banquillo del Levante UD forman parte del recorrido, poniendo
-                en valor su papel en la evolución deportiva del club.
-              </p>
-              <ul class="mt-1 text-sm text-slate-300 space-y-1">
-                <li class="flex items-center gap-2">
-                  <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
-                  4 entrenadores históricos
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          <!-- Jugadores -->
-          <div class="relative bg-slate-950/70 border border-slate-800 rounded-3xl">
-            <div class="absolute inset-0 rounded-3xl border border-slate-600/70 translate-x-1 translate-y-1 pointer-events-none"></div>
-            <div class="relative p-6 flex flex-col gap-4">
-              <h3 class="text-xs font-semibold text-slate-100 uppercase tracking-[0.2em]">
-                Jugadores legendarios
-              </h3>
-              <p class="text-sm text-slate-300">
-                34 jugadores completan el paseo por la historia, con figuras que recuerdan a grandes nombres que han
-                vestido la camiseta del Levante UD.
-              </p>
-              <p class="text-sm text-slate-300">
-                Entre ellos se mencionan jugadores como Cruyff, Wilkes, Caszely, Morales, Iborra, etc., que conectan
-                generaciones de aficionados y refuerzan el orgullo granota.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Patrocinio / Pricing -->
-    <section id="patrocinio" class="bg-gradient-to-b from-slate-950 via-slate-950 to-slate-900">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
-        <div class="max-w-3xl mx-auto text-center mb-10">
-          <p class="text-[11px] font-semibold uppercase tracking-[0.3em] text-sky-300 mb-3">
-            Patrocinio
-          </p>
-          <h2 class="text-2xl sm:text-3xl font-bold text-slate-50 mb-4">
-            Una figura, una puerta, una historia. Un soporte de patrocinio único.
-          </h2>
-          <p class="text-sm text-slate-300">
-            El patrocinio de cada figura ofrece presencia física en el estadio, conexión digital mediante QR y un
-            paquete de réplicas para activar la marca con clientes, empleados y acciones promocionales.
-          </p>
-        </div>
-
-        <div class="max-w-4xl mx-auto grid lg:grid-cols-[1.4fr,1fr] gap-8 items-start">
-          <!-- Tarjeta principal -->
-          <div class="relative bg-slate-950/80 border border-sky-500/60 rounded-3xl shadow-[0_0_50px_rgba(56,189,248,0.25)]">
-            <div class="absolute inset-0 rounded-3xl border border-slate-600/80 translate-x-1 translate-y-1 pointer-events-none"></div>
-            <div class="relative p-7 sm:p-8 flex flex-col gap-6">
-              <div class="absolute -top-3 left-7 inline-flex items-center rounded-full bg-sky-500 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-950">
-                Oportunidad de patrocinio
-              </div>
-
-              <div class="flex flex-wrap items-end justify-between gap-4 pt-2">
-                <div>
-                  <p class="text-[10px] uppercase tracking-[0.2em] text-slate-400 mb-1">
-                    Patrocinio por figura
-                  </p>
-                  <p class="text-3xl font-extrabold text-slate-50">
-                    8.900€ <span class="text-base font-semibold text-slate-300">+ IVA</span>
-                  </p>
-                </div>
-                <div class="text-right text-[11px] text-slate-300">
-                  <p>Incluye peana con logo del patrocinador</p>
-                  <p>y 100 réplicas de 12cm por figura patrocinada.</p>
-                </div>
-              </div>
-
-              <div class="grid sm:grid-cols-2 gap-4 text-sm">
-                <div class="relative bg-slate-950/80 border border-slate-800 rounded-2xl">
-                  <div class="absolute inset-0 rounded-2xl border border-slate-600/70 translate-x-1 translate-y-1 pointer-events-none"></div>
-                  <div class="relative p-4">
-                    <p class="text-[10px] uppercase tracking-[0.2em] text-slate-400 mb-1">
-                      Peana con logo
-                    </p>
-                    <p class="text-slate-100 font-semibold mb-1">
-                      Visibilidad en la puerta del estadio
-                    </p>
-                    <p class="text-[11px] text-slate-400">
-                      El logo del patrocinador se integra en la peana de la figura, visible en cada acceso al estadio.
-                    </p>
-                  </div>
-                </div>
-                <div class="relative bg-slate-950/80 border border-slate-800 rounded-2xl">
-                  <div class="absolute inset-0 rounded-2xl border border-slate-600/70 translate-x-1 translate-y-1 pointer-events-none"></div>
-                  <div class="relative p-4">
-                    <p class="text-[10px] uppercase tracking-[0.2em] text-slate-400 mb-1">
-                      100 réplicas de 12cm
-                    </p>
-                    <p class="text-slate-100 font-semibold mb-1">
-                      Activación de marca tangible
-                    </p>
-                    <p class="text-[11px] text-slate-400">
-                      Cada patrocinador recibe 100 réplicas de 12cm de la figura para acciones con clientes, empleados o
-                      promociones.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div class="rounded-2xl bg-slate-950/80 border border-slate-800 p-4 text-[11px] text-slate-300">
-                <p class="font-semibold text-slate-100 mb-1">
-                  Beneficio para el club
-                </p>
-                <p>
-                  El beneficio para el club es de 2.000€ por muñeco, además de 4.400 réplicas gratis en total. El total
-                  de ingreso estimado del proyecto asciende a 219.780€.
-                </p>
-              </div>
-
-              <div class="flex flex-wrap gap-3">
-                <a
-                  href="#contacto"
-                  class="inline-flex flex-1 items-center justify-center rounded-full bg-sky-500 px-6 py-3 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-slate-950 hover:bg-sky-400 transition-colors"
-                >
-                  Solicitar propuesta detallada
-                </a>
-                <a
-                  href="#estadisticas"
-                  class="inline-flex items-center justify-center rounded-full border border-slate-500 px-6 py-3 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-slate-100 hover:border-sky-400 hover:text-sky-300 transition-colors"
-                >
-                  Ver datos del proyecto
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Resumen club -->
-          <div class="relative bg-slate-950/70 border border-slate-800 rounded-3xl">
-            <div class="absolute inset-0 rounded-3xl border border-slate-600/70 translate-x-1 translate-y-1 pointer-events-none"></div>
-            <div class="relative p-6 flex flex-col gap-4 text-sm">
-              <h3 class="text-xs font-semibold text-slate-100 uppercase tracking-[0.2em]">
-                Resumen para el club
-              </h3>
-              <p class="text-slate-300">
-                “Un paseo por la Historia” combina patrimonio, experiencia de aficionado y retorno
-                económico, con un modelo de patrocinio claro y escalable.
-              </p>
-              <ul class="space-y-2 text-slate-300 text-sm">
-                <li class="flex items-start gap-2">
-                  <span class="mt-1 w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                  <span>Beneficio de 2.000€ por muñeco para el club.</span>
-                </li>
-                <li class="flex items-start gap-2">
-                  <span class="mt-1 w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                  <span>4.400 réplicas gratis para el club.</span>
-                </li>
-                <li class="flex items-start gap-2">
-                  <span class="mt-1 w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                  <span>Total ingreso estimado del proyecto: 219.780€.</span>
-                </li>
-              </ul>
-              <div class="mt-2 rounded-2xl bg-slate-950/80 border border-slate-800 p-4 text-[11px] text-slate-300">
-                <p>
-                  El proyecto refuerza la identidad del Levante UD, genera nuevos activos comerciales y crea un recorrido
-                  icónico para abonados, visitantes y patrocinadores.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contacto -->
-    <section id="contacto" class="bg-slate-950">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
-        <div class="max-w-3xl mx-auto mb-10 text-center">
-          <p class="text-[11px] font-semibold uppercase tracking-[0.3em] text-sky-300 mb-3">
-            Contacto
-          </p>
-          <h2 class="text-2xl sm:text-3xl font-bold text-slate-50 mb-4">
-            Conectemos Merchandream, Levante UD y tu marca
-          </h2>
-          <p class="text-sm text-slate-300">
-            Completa el formulario para recibir una propuesta personalizada sobre “Un paseo por la Historia” y las opciones de patrocinio disponibles.
-          </p>
-        </div>
-
-        <div class="max-w-3xl mx-auto relative bg-slate-950/80 border border-slate-800 rounded-3xl">
-          <div class="absolute inset-0 rounded-3xl border border-slate-600/70 translate-x-1 translate-y-1 pointer-events-none"></div>
-          <div class="relative p-6 sm:p-8">
-            <form class="space-y-6">
-              <div class="grid sm:grid-cols-2 gap-4">
-                <div>
-                  <label for="nombre" class="block text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-300 mb-2">
-                    Nombre
-                  </label>
-                  <input
-                    type="text"
-                    id="nombre"
-                    name="nombre"
-                    class="w-full rounded-xl border border-slate-700 bg-slate-950/70 px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500"
-                    placeholder="Tu nombre"
-                  />
-                </div>
-                <div>
-                  <label for="empresa" class="block text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-300 mb-2">
-                    Empresa
-                  </label>
-                  <input
-                    type="text"
-                    id="empresa"
-                    name="empresa"
-                    class="w-full rounded-xl border border-slate-700 bg-slate-950/70 px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500"
-                    placeholder="Nombre de la empresa"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label for="email" class="block text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-300 mb-2">
-                  Email
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  class="w-full rounded-xl border border-slate-700 bg-slate-950/70 px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500"
-                  placeholder="tuemail@empresa.com"
-                />
-              </div>
-
-              <div>
-                <label for="mensaje" class="block text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-300 mb-2">
-                  Mensaje
-                </label>
-                <textarea
-                  id="mensaje"
-                  name="mensaje"
-                  rows="5"
-                  class="w-full rounded-xl border border-slate-700 bg-slate-950/70 px-3 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500"
-                  placeholder="Cuéntanos qué tipo de patrocinio te interesa y cómo te gustaría activar tu marca."
-                ></textarea>
-              </div>
-
-              <div class="flex flex-wrap items-center justify-between gap-4">
-                <p class="text-[11px] text-slate-400 max-w-xs">
-                  Al enviar este formulario, podremos contactarte para compartir una propuesta adaptada a tus objetivos
-                  de marca en el entorno del Levante UD.
-                </p>
-                <button
-                  type="submit"
-                  class="inline-flex items-center justify-center rounded-full bg-sky-500 px-6 py-3 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-slate-950 hover:bg-sky-400 transition-colors"
-                >
-                  Enviar mensaje
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Footer -->
-  <footer class="bg-slate-950 border-t border-slate-800">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-slate-500">
-      <p>
-        Proyecto comercial: “Un paseo por la Historia” · Merchandream x Levante UD
-      </p>
-      <p>
-        Estadio Ciutat de València · 44 puertas, 44 historias.
-      </p>
+      <div class="hero-right-label">Ciutat de València · Pabellón de la Memoria</div>
     </div>
+  </section>
+
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span class="marquee-item">Levante UD <span class="marquee-dot"></span></span>
+      <span class="marquee-item">100+ Años Historia <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Colores Azul y Granate <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Pabellón Memoria <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Primera División <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Leyendas Granotas <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Patrocinio Exclusivo <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Merchandream <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Afición Resistente <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Levante UD <span class="marquee-dot"></span></span>
+      <span class="marquee-item">100+ Años Historia <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Colores Azul y Granate <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Pabellón Memoria <span class="marquee-dot"></span></span>
+      <span class="marquee-item">Primera División <span class="marquee-dot"></span></span>
+    </div>
+  </div>
+
+  <div class="stats-band">
+    <div class="stats-band-inner">
+      <div class="stat-block reveal">
+        <span class="stat-num">100+</span>
+        <span class="stat-label">Años Historia</span>
+      </div>
+      <div class="stat-block reveal reveal-delay-1">
+        <span class="stat-num">21.000+</span>
+        <span class="stat-label">MASA SOCIAL</span>
+      </div>
+      <div class="stat-block reveal reveal-delay-2">
+        <span class="stat-num">2.000.000+</span>
+        <span class="stat-label">REDES SOCIALES</span>
+      </div>
+      <div class="stat-block reveal reveal-delay-3">
+        <span class="stat-num">∞</span>
+        <span class="stat-label">Pasión Eterna</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="section club-section" id="club">
+    <div class="section-inner">
+      <div class="section-tag reveal">Centenario</div>
+      <h2 class="section-title reveal reveal-delay-1"><span class="accent-gold">Levante UD:</span><br>El Orgullo de Valencia</h2>
+      <div class="club-grid">
+        <div>
+          <p class="reveal" style="font-size:16px;line-height:1.8;color:rgba(245,240,232,0.72);margin-bottom:16px;">
+            Con más de 100 años de historia, el Levante UD no es solo un club de fútbol, es el alma de una afición resistente y fiel. Desde el histórico ascenso hasta las noches europeas, cada rincón de nuestra trayectoria merece ser recordado.
+          </p>
+          <p class="reveal reveal-delay-1" style="font-size:16px;line-height:1.8;color:rgba(245,240,232,0.72);margin-bottom:24px;">
+            Esta exposición rinde homenaje a los pioneros, a los ídolos y a cada seguidor que ha portado con orgullo los colores azul y granate.
+          </p>
+          <div class="section-tag reveal reveal-delay-2" style="margin-bottom:16px;margin-top:8px;">CAMPEÓN DE LA COPA DE LA ESPAÑA LIBRE - 1937</div>
+          <!--<div class="social-grid reveal reveal-delay-2">
+            <div class="social-card">
+              <div>
+                <div class="social-name">Ascensos</div>
+              </div>
+              <div class="social-num">3</div>
+            </div>
+            <div class="social-card">
+              <div>
+                <div class="social-name">Copas</div>
+              </div>
+              <div class="social-num">2</div>
+            </div>
+            <div class="social-card">
+              <div>
+                <div class="social-name">Europeas</div>
+              </div>
+              <div class="social-num">5</div>
+            </div>
+            <div class="social-card">
+              <div>
+                <div class="social-name">Títulos</div>
+              </div>
+              <div class="social-num">7</div>
+            </div>
+          </div>-->
+          <div class="reveal reveal-delay-3" style="margin-top:32px;">
+            <a href="#patrocinio" class="pill-cta pill-cta-primary">Ver propuesta <span class="pill-cta-arrow">→</span></a>
+          </div>
+        </div>
+        <div class="club-img-wrap reveal reveal-delay-2">
+          <img src="./assets/estadio.png" alt="Estadio Ciutat de València - Levante UD">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!--<section class="section pabellon-section" id="pabellon">
+    <div class="section-inner">
+      <div class="section-tag reveal">La Experiencia</div>
+      <h2 class="section-title reveal reveal-delay-1">Pabellón<br><span class="accent-gold">de la Memoria</span></h2>
+      <div class="pabellon-grid">
+        <div class="pabellon-card reveal">
+          <img class="pabellon-card-img" src="./assets/mapa.png" alt="Mapa">
+          <div class="pabellon-card-title">Ubicación Emblemática</div>
+          <p class="pabellon-card-body">Ubicado en el corazón del Ciutat de València, el Pabellón "Un Paseo por la Historia" ofrece un viaje inmersivo por las décadas más emblemáticas del club.</p>
+        </div>
+        <div class="pabellon-card reveal reveal-delay-1">
+          <img class="pabellon-card-img" src="./assets/trofeos.png" alt="Trofeos y memorabilia">
+          <div class="pabellon-card-title">Trofeos y Leyendas</div>
+          <p class="pabellon-card-body">Trofeos, equipaciones legendarias y contenido audiovisual inédito se unen en un espacio diseñado para que el aficionado granota se sienta parte de la leyenda.</p>
+        </div>
+      </div>
+      <div class="afluencia-card reveal" style="margin-top:2px;">
+        <div class="section-tag" style="margin-bottom:8px;">Sobre la Exposición</div>
+        <h3 style="font-family:'Anton',sans-serif;font-size:26px;text-transform:uppercase;margin-bottom:4px;">
+          Experiencia <span class="accent-gold">Premium</span></h3>
+        <ul class="afluencia-list">
+          <li>Recorrido cronológico desde la fundación del club hasta la actualidad.</li>
+          <li>Vitrinas con equipaciones originales usadas por grandes jugadores del Levante UD.</li>
+          <li>Sistema audiovisual con vídeos de momentos históricos y entrevistas con leyendas del club.</li>
+          <li>Zona interactiva donde los visitantes pueden compartir sus propias historias y recuerdos granatas.</li>
+          <li>Tienda oficial con merchandising exclusivo y recuerdos de la exposición.</li>
+        </ul>
+      </div>
+    </div>
+  </section>-->
+
+  <section class="section producto-section" id="figura">
+    <div class="section-inner">
+      <div class="section-tag reveal">Leyenda Granota</div>
+      <h2 class="section-title reveal reveal-delay-1">EL<br><span class="accent-gold">TRIBUTO</span></h2>
+      <div class="producto-layout">
+        <div>
+          <p class="producto-desc reveal">Rendimos homenaje a los jugadores que marcaron una época. Aquellos que con su entrega y calidad técnica forjaron la identidad del Levante UD en los campos de Primera División.</p>
+          <!--<ul class="producto-spec-list reveal reveal-delay-1">
+            <li><span class="spec-key">Partidos Oficiales</span><span class="spec-val">250+</span></li>
+            <li><span class="spec-key">Temporadas</span><span class="spec-val">15</span></li>
+            <li><span class="spec-key">Goles Marcados</span><span class="spec-val">47</span></li>
+            <li><span class="spec-key">Asistencias</span><span class="spec-val">38</span></li>
+            <li><span class="spec-key">Titularidad</span><span class="spec-val">95%</span></li>
+            <li><span class="spec-key">Legado</span><span class="spec-val">Eterno</span></li>
+            <li><span class="spec-key">Pasión</span><span class="spec-val">∞</span></li>
+          </ul>-->
+          <div class="highlight-box reveal reveal-delay-2">
+            <p>Instalaremos en cada una de las 44 puertas, la figura de cada leyenda del Levante UD, jugadores cuyas trayectorias definen el carácter granota: resistencia, humildad y superación en cada partido.</p>
+          </div>
+        </div>
+        <div class="producto-img-col">
+          <img class="producto-img-main reveal reveal-delay-1" src="./assets/figura01.png" alt="Leyenda Levante UD">
+          <img class="producto-img-main reveal reveal-delay-2" src="./assets/figura02.png" alt="Momento histórico Levante">
+          <img class="producto-img-main reveal reveal-delay-2" src="./assets/grana.png" alt="Grana">
+          <img class="producto-img-main reveal reveal-delay-2" src="./assets/Blau1.png" alt="Blau">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section patrocinio-section" id="patrocinio">
+    <div class="section-inner">
+      <div class="section-tag reveal">Oportunidades</div>
+      <h2 class="section-title reveal reveal-delay-1">Forma parte<br>de la <span class="accent-gold">Historia</span></h2>
+      <div class="patrocinio-layout">
+        <div>
+          <p class="patrocinio-desc reveal">Asocia tu marca a los valores de resistencia, humildad y superación del Levante UD. Consulta nuestras opciones de patrocinio para la exposición y sé parte de una leyenda centenaria.</p>
+          <div class="reveal reveal-delay-1" style="background:var(--grey-mid);padding:36px;border-left:4px solid var(--granota-blue);margin-top:4px;">
+            <div style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:12px;letter-spacing:0.22em;text-transform:uppercase;color:var(--white);margin-bottom:18px;">
+              ¿Qué incluye el patrocinio?</div>
+            <ul class="includes-list">
+              <li>44 Figuras a tamaño real instaladas en cada puerta del estadio Estadio Ciutat de València</li>
+              <li>Peana en la base con el nombre o logotipo del patrocinador.</li>
+              <li>Opción de QR o placa tipo Photocall permanente en la base.</li>
+              <li>100 unidades de réplica de cada figura patrocinada a tamaño de 12 cm como regalo.</li>
+              <li>Visibilidad ante 21.000 espectadores de media por partido.</li>
+              <li>Impacto sobre más de 1.000.000 habitantes en el área metropolitana de Valencia.</li>
+              <li>Presencia en los canales sociales del club (más de 2.000.000 seguidores).</li>
+            </ul>
+            <div style="margin-top:18px; padding:20px 24px; background:linear-gradient(135deg, rgba(139,13,50,0.25) 0%, rgba(197,160,89,0.08) 100%); border:1px solid rgba(197,160,89,0.4); border-left:4px solid var(--accent); display:flex; align-items:flex-start; gap:16px;">
+              <div style="font-size:28px; line-height:1; flex-shrink:0; margin-top:2px;">🏛️</div>
+              <div>
+                <div style="font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:11px; letter-spacing:0.22em; text-transform:uppercase; color:var(--accent); margin-bottom:6px;">Legado Corporativo</div>
+                <div style="font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:17px; color:var(--white); line-height:1.3;">
+                  Sé parte de un <span style="color:var(--accent);">patrimonio histórico</span></div>
+                <div style="font-size:14px; color:rgba(245,240,232,0.72); margin-top:5px; line-height:1.5;">Tu marca asociada a 100 años de excelencia deportiva y pasión de afición.</div>
+              </div>
+            </div>
+          </div>
+          <div class="club-bonus reveal reveal-delay-2">
+            <div class="club-bonus-title">Incluido sin coste adicional</div>
+            <ul class="includes-list">
+              <li>Gratis: 100 muñecos réplicas de cada uno de 12 cm de tamaño.</li>
+              <li>Una pantalla LED publicitaria adhesiva para las puertas o cualquier otro tipo similar.</li>
+            </ul>
+          </div>
+          <div class="reveal reveal-delay-3" style="margin-top:36px;">
+            <a href="#contacto" class="pill-cta pill-cta-primary">Solicitar información <span class="pill-cta-arrow">→</span></a>
+          </div>
+        </div>
+        <div class="patrocinio-side">
+          <div class="cost-card reveal reveal-delay-1">
+            <div class="cost-label">Presupuesto Base</div>
+            <div class="cost-price">9.900€</div>
+            <div class="cost-iva">+IVA</div>
+          </div>
+          <div class="pago-card reveal reveal-delay-2">
+            <div class="pago-title">Forma de pago</div>
+            <div class="pago-step">
+              <div class="pago-step-num">1</div><span>50% a la firma</span>
+            </div>
+            <div class="pago-step">
+              <div class="pago-step-num">2</div><span>50% al embarque</span>
+            </div>
+            <p class="pago-note">Por transferencia bancaria a la cuenta de Merchandream o del Club propiamente.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-section" id="contacto">
+    <div class="contact-inner">
+      <div class="section-tag reveal" style="justify-content:center;">Contacto</div>
+      <h2 class="contact-title reveal reveal-delay-1">¿Listo para<br>formar parte del <span class="accent-gold">legado</span>?</h2>
+      <p class="contact-sub reveal reveal-delay-2">Contacta con nuestro equipo para conocer las opciones de patrocinio y colaboración con el Levante UD en esta exposición histórica.</p>
+      <div class="contact-ctas reveal reveal-delay-3">
+        <a target="_blank" href="mailto:direccion.general@merchandream.es" class="pill-cta pill-cta-primary">Contactar ahora <span class="pill-cta-arrow">→</span></a>
+        <a href="#figura" class="pill-cta pill-cta-secondary">Ver más detalles</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-brand">
+      <span>Merchandream</span> × Levante UD<br>
+      <span style="font-weight:400;font-size:11px;color:var(--text-muted);">Ciutat de València · Pabellón de la Memoria · 2024</span>
+    </div>
+    <ul class="footer-links">
+      <li><a href="#club">El Club</a></li>
+      <li><a href="#pabellon">Pabellón</a></li>
+      <li><a href="#figura">Figura</a></li>
+      <li><a href="#patrocinio">Patrocinio</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
   </footer>
+
+  <script>
+    var cursor = document.getElementById('cursor');
+    var trail = document.getElementById('cursor-trail');
+    var mouseX = 0, mouseY = 0, trailX = 0, trailY = 0, rotation = 0, lastX = 0, lastY = 0;
+
+    document.addEventListener('mousemove', function (e) {
+      mouseX = e.clientX; mouseY = e.clientY;
+      var dx = mouseX - lastX, dy = mouseY - lastY;
+      rotation += Math.sqrt(dx * dx + dy * dy) * 0.7;
+      lastX = mouseX; lastY = mouseY;
+      cursor.style.left = mouseX + 'px';
+      cursor.style.top = mouseY + 'px';
+      cursor.querySelector('svg').style.transform = 'rotate(' + rotation + 'deg)';
+    });
+    (function tick() {
+      trailX += (mouseX - trailX) * 0.1;
+      trailY += (mouseY - trailY) * 0.1;
+      trail.style.left = trailX + 'px';
+      trail.style.top = trailY + 'px';
+      requestAnimationFrame(tick);
+    })();
+    document.querySelectorAll('a,button').forEach(function (el) {
+      el.addEventListener('mouseenter', function () { cursor.classList.add('hovering'); });
+      el.addEventListener('mouseleave', function () { cursor.classList.remove('hovering'); });
+    });
+
+    (function () {
+      var container = document.getElementById('bgBalls');
+      var sizes = [60, 90, 120, 80, 50, 100, 70, 110, 55, 85];
+      var colors = ['rgba(139,13,50,0.12)', 'rgba(197,160,89,0.07)', 'rgba(0,77,152,0.08)'];
+      sizes.forEach(function (size, i) {
+        var ball = document.createElement('div');
+        ball.className = 'bg-ball';
+        ball.style.width = size + 'px';
+        ball.style.height = size + 'px';
+        ball.style.left = (5 + i * 10) + '%';
+        ball.style.background = colors[i % colors.length];
+        ball.style.animationDuration = (18 + i * 4) + 's';
+        ball.style.animationDelay = -(i * 3) + 's';
+        container.appendChild(ball);
+      });
+    })();
+
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+    document.querySelectorAll('.reveal').forEach(function (el) { obs.observe(el); });
+
+    window.addEventListener('load', function () {
+      document.querySelectorAll('.hero .reveal').forEach(function (el, i) {
+        setTimeout(function () { el.classList.add('visible'); }, 150 + i * 160);
+      });
+    });
+
+    var mobileOpen = false;
+    function toggleMobile() {
+      mobileOpen = !mobileOpen;
+      document.getElementById('mobileMenu').classList.toggle('open', mobileOpen);
+      document.getElementById('hamburger').classList.toggle('open', mobileOpen);
+      document.body.style.overflow = mobileOpen ? 'hidden' : '';
+    }
+    function closeMobile() {
+      mobileOpen = false;
+      document.getElementById('mobileMenu').classList.remove('open');
+      document.getElementById('hamburger').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    var navEl = document.getElementById('mainNav');
+    window.addEventListener('scroll', function () {
+      if (window.scrollY > 60) {
+        navEl.style.background = 'rgba(10,10,12,0.98)';
+        navEl.style.backdropFilter = 'blur(12px)';
+      } else {
+        navEl.style.background = 'linear-gradient(to bottom, rgba(10, 10, 12, 0.98) 0%, transparent 100%)';
+        navEl.style.backdropFilter = '';
+      }
+    });
+  </script>
 </body>
+
 </html>
